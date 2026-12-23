@@ -1428,3 +1428,289 @@ button, input, select, textarea {
     padding: 8px 12px !important;
   }
 }
+
+/* ==========================================================================
+   v2 Brand Logo, Real Store Hero Badges, On-Order Poster & About Photo Stack
+   ========================================================================== */
+.brand__mark--logo {
+  background: transparent;
+  box-shadow: 0 4px 12px rgba(16, 35, 31, 0.12);
+  padding: 0;
+  overflow: hidden;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.brand__logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hero__kicker {
+  background: var(--primary-soft);
+  border: 1px solid #B7DDD3;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+
+.hero__image-wrap--real {
+  position: relative;
+}
+
+.hero-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 800;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(16, 35, 31, 0.22);
+}
+
+.hero-badge--top {
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0F172A;
+  border: 1px solid rgba(11, 110, 91, 0.2);
+}
+
+.hero-badge--bottom {
+  bottom: 14px;
+  left: 14px;
+  background: rgba(16, 35, 31, 0.86);
+  color: #FFFFFF;
+}
+
+.hero-badge__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3);
+  flex-shrink: 0;
+}
+
+/* On-Order & Pre-Order Section */
+.onorder-section {
+  background: linear-gradient(135deg, #F0F9F6 0%, #FFFFFF 55%, #FFFBEB 100%);
+  border-bottom: 1px solid var(--border);
+}
+
+.onorder-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.onorder-poster-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.onorder-poster-btn {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  padding: 0;
+  background: #FFFFFF;
+  cursor: zoom-in;
+  box-shadow: var(--shadow-lg);
+  max-width: 390px;
+  width: 100%;
+  position: relative;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.onorder-poster-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -16px rgba(16, 35, 31, 0.22);
+}
+
+.onorder-poster-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.onorder-poster-hint {
+  display: block;
+  padding: 9px 14px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.onorder-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.onorder-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.onorder-card__icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.onorder-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.onorder-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* About Real Store Photo Stack */
+.about-photo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-photo-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: #FFFFFF;
+}
+
+.about-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.about-photo-caption {
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+}
+
+.about-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.about-subgrid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Poster Lightbox */
+.poster-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 35, 31, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.poster-lightbox.is-open {
+  display: flex;
+}
+
+.poster-lightbox__inner {
+  position: relative;
+  max-width: 560px;
+  max-height: 92vh;
+  width: 100%;
+}
+
+.poster-lightbox__inner img {
+  width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  background: #FFFFFF;
+}
+
+.poster-lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 900px) {
+  .onorder-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .onorder-poster-btn {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .onorder-cards {
+    grid-template-columns: 1fr;
+  }
+  .hero-badge {
+    font-size: 0.71rem;
+    padding: 6px 10px;
+  }
+  .hero-badge--top {
+    top: 10px;
+    right: 10px;
+  }
+  .hero-badge--bottom {
+    bottom: 10px;
+    left: 10px;
+  }
+}
+

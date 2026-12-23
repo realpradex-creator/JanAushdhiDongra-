@@ -8,18 +8,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B6E5B'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
 </head>
 <body>
   <!-- Sticky Header (Clean, customer-focused) -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" id="brandLink">
-        <span class="brand__mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6v-6z" fill="currentColor"/>
-          </svg>
+        <span class="brand__mark brand__mark--logo" aria-hidden="true">
+          <img src="assets/jan-aushadhi-logo.svg" alt="Jan Aushadhi Logo" class="brand__logo-img" />
         </span>
         <span class="brand__text">
           <span class="brand__title" id="headerTitle">जनऔषधि केंद्र डोंगरा अहीर</span>
@@ -28,6 +26,7 @@
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#onorder" class="nav__link" data-i18n="navOnOrder">ऑर्डर सुविधा</a>
         <a href="#featured" class="nav__link" data-i18n="navFeatured">लोकप्रिय उत्पाद</a>
         <a href="#products" class="nav__link" data-i18n="navProducts">सभी दवाइयाँ</a>
         <a href="#about" class="nav__link" data-i18n="navAbout">हमारे बारे में</a>
@@ -52,7 +51,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero Section (Featuring Real Store Interior Photo) -->
     <section class="hero">
       <div class="container hero__grid">
         <div>
@@ -61,7 +60,8 @@
           <p class="hero__lead" id="heroLead">जेनेरिक दवाइयाँ, च्यवनप्राश, व्हे प्रोटीन, पोषण कोकोआ, शिलाजीत, विटामिन C / D3 सिरप, बीटाडाइन व स्किन केयर उत्पाद — बाजार से 50% से 90% तक कम दाम पर।</p>
           <div class="hero__actions">
             <a href="#products" class="btn btn--primary" id="heroCtaProducts" data-i18n="ctaProducts">सभी दवाइयाँ देखें</a>
-            <a href="#featured" class="btn btn--secondary" id="heroCtaFeatured" data-i18n="ctaFeatured">लोकप्रिय उत्पाद देखें</a>
+            <a href="https://wa.me/917703935931" target="_blank" rel="noopener" class="btn btn--whatsapp" id="heroWhatsappBtn" data-i18n="ctaWhatsappOrder">📲 WhatsApp ऑर्डर</a>
+            <a href="#onorder" class="btn btn--secondary" id="heroCtaOnOrder" data-i18n="ctaOnOrder">On-Order / Pre-Order</a>
           </div>
           <div class="hero__meta">
             <div>
@@ -73,14 +73,19 @@
               <span data-i18n="labelHours">दुकान का समय</span>
             </div>
             <div>
-              <strong id="heroProductCount">44+</strong>
+              <strong id="heroProductCount">76+</strong>
               <span data-i18n="labelCatalogCount">उपलब्ध उत्पाद</span>
             </div>
           </div>
         </div>
         <div class="hero__media">
-          <div class="hero__image-wrap">
-            <img src="assets/hero-pharmacy.jpg" alt="Jan Aushadhi Kendra Dongra Ahir clean modern pharmacy counter" />
+          <div class="hero__image-wrap hero__image-wrap--real">
+            <img src="assets/store-interior.jpg" alt="Pradhan Mantri Jan Aushadhi Kendra Dongra Ahir real store interior" />
+            <div class="hero-badge hero-badge--top" data-i18n="heroBadgeOrder">🚚 On-Order • 1 दिन में उपलब्ध</div>
+            <div class="hero-badge hero-badge--bottom">
+              <span class="hero-badge__dot" aria-hidden="true"></span>
+              <span data-i18n="heroBadgeReal">असली केंद्र • डोंगरा अहीर (PMBJK 23694)</span>
+            </div>
           </div>
         </div>
       </div>
@@ -123,6 +128,61 @@
           <div>
             <span class="trust-item__label" data-i18n="stripEmailLabel">ऑफिशियल Gmail</span>
             <a class="trust-item__value" id="stripEmailValue" href="mailto:janaushadhidongra@gmail.com">janaushadhidongra@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: On-Order & Monthly Pre-Order Spotlight Section -->
+    <section class="section onorder-section" id="onorder">
+      <div class="container">
+        <div class="onorder-grid">
+          <div class="onorder-poster-wrap">
+            <button type="button" class="onorder-poster-btn" id="posterZoomBtn" aria-label="View full poster">
+              <img src="assets/on-order-poster.jpg" alt="सारी दवाइयाँ मिलती हैं On Order — आज ऑर्डर दें, कल दवाई पाएं" loading="lazy" />
+              <span class="onorder-poster-hint" data-i18n="posterZoomHint">🔍 पूरा पोस्टर बड़ा देखें</span>
+            </button>
+          </div>
+          <div class="onorder-content">
+            <span class="section-header__kicker" data-i18n="onorderKicker">विशेष सेवा • डोंगरा अहीर</span>
+            <h2 class="section-header__title" data-i18n="onorderTitle">सारी दवाइयाँ मिलती हैं On Order — आज ऑर्डर, कल उपलब्ध!</h2>
+            <p class="section-header__desc" data-i18n="onorderDesc">यदि कोई दवाई तुरंत काउंटर पर उपलब्ध न हो तो चिंता न करें। WhatsApp पर पर्चा या नाम भेजें — अगले दिन शुद्ध एवं असली दवाई केंद्र पर तैयार मिलेगी।</p>
+
+            <div class="onorder-cards">
+              <div class="onorder-card">
+                <span class="onorder-card__icon" aria-hidden="true">⏱️</span>
+                <div>
+                  <h3 data-i18n="oo1Title">आज Order, कल दवाई (100%)</h3>
+                  <p data-i18n="oo1Desc">आज ऑर्डर देने पर अगले दिन 100% उपलब्धता की सुविधा।</p>
+                </div>
+              </div>
+              <div class="onorder-card">
+                <span class="onorder-card__icon" aria-hidden="true">💊</span>
+                <div>
+                  <h3 data-i18n="oo2Title">जनरल / फार्मा दवाइयाँ भी</h3>
+                  <p data-i18n="oo2Desc">सभी जरूरी जनरल व ब्रांडेड/फार्मा दवाइयाँ शुद्ध मानक के साथ Within 1 Day।</p>
+                </div>
+              </div>
+              <div class="onorder-card">
+                <span class="onorder-card__icon" aria-hidden="true">📅</span>
+                <div>
+                  <h3 data-i18n="oo3Title">महीने की दवाई (Pre-Order)</h3>
+                  <p data-i18n="oo3Desc">शुगर, बीपी, थायरॉयड व हृदय की नियमित मासिक दवाइयाँ Pre-Order पर उपलब्ध।</p>
+                </div>
+              </div>
+              <div class="onorder-card">
+                <span class="onorder-card__icon" aria-hidden="true">🛡️</span>
+                <div>
+                  <h3 data-i18n="oo4Title">कम रेट • सरकारी मानक</h3>
+                  <p data-i18n="oo4Desc">100% शुद्ध दवा, सरकारी गुणवत्ता मानक — आपका विश्वास हमारी पहचान।</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:22px;">
+              <a id="onOrderWaBtn" class="btn btn--whatsapp" href="https://wa.me/917703935931" target="_blank" rel="noopener" data-i18n="ooBtnWa">📲 WhatsApp पर Order / Pre-Order करें</a>
+              <a id="onOrderCallBtn" class="btn btn--secondary" href="tel:+917703935931" data-i18n="ooBtnCall">📞 अभी कॉल करें</a>
+            </div>
           </div>
         </div>
       </div>
@@ -175,8 +235,15 @@
     <!-- About Generic Medicines (Includes clean link to separate DI & License Sheet page) -->
     <section class="section section--surface" id="about">
       <div class="container about-grid">
-        <div class="about-media">
-          <img src="assets/medicines-flatlay.jpg" alt="Sealed generic medicines and clinical thermometer" />
+        <div class="about-photo-stack">
+          <div class="about-photo-card">
+            <img src="assets/store-desk.jpg" alt="Jan Aushadhi Kendra Dongra Ahir digital billing & consultation desk" loading="lazy" />
+            <div class="about-photo-caption" data-i18n="aboutDeskCaption">🖥️ डिजिटल बिलिंग एवं फार्मासिस्ट परामर्श काउंटर — डोंगरा अहीर</div>
+          </div>
+          <div class="about-subgrid">
+            <img src="assets/store-interior.jpg" alt="Well-stocked shelves inside Jan Aushadhi Kendra Dongra Ahir" loading="lazy" />
+            <img src="assets/medicines-flatlay.jpg" alt="Sealed generic medicines and clinical thermometer" loading="lazy" />
+          </div>
         </div>
         <div>
           <span class="section-header__kicker" data-i18n="aboutKicker">जनऔषधि के बारे में</span>
@@ -266,6 +333,14 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Poster Zoom Lightbox -->
+  <div class="poster-lightbox" id="posterLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="On-Order Poster">
+    <div class="poster-lightbox__inner">
+      <button type="button" class="poster-lightbox__close" id="posterLightboxClose" aria-label="Close">×</button>
+      <img src="assets/on-order-poster.jpg" alt="सारी दवाइयाँ मिलती हैं On Order — पूर्ण पोस्टर" />
+    </div>
+  </div>
+
   <!-- Clean Footer (No public Admin link!) -->
   <footer class="site-footer">
     <div class="container">
@@ -275,6 +350,7 @@
           <p style="margin:4px 0 0;color:#9EB5AF;max-width:48ch;" id="footerScheme">Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP)</p>
         </div>
         <div class="footer-links">
+          <a href="#onorder" data-i18n="navOnOrder">ऑर्डर सुविधा</a>
           <a href="#featured" data-i18n="navFeatured">लोकप्रिय उत्पाद</a>
           <a href="#products" data-i18n="navProducts">सभी दवाइयाँ</a>
           <a href="#about" data-i18n="navAbout">हमारे बारे में</a>
@@ -289,6 +365,6 @@
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -15,13 +15,33 @@
 
   const I18N = {
     hi: {
+      navOnOrder: 'ऑर्डर सुविधा',
       navFeatured: 'लोकप्रिय उत्पाद',
       navProducts: 'सभी दवाइयाँ',
       navAbout: 'हमारे बारे में',
       navContact: 'संपर्क करें',
       navCallBtn: '📞 कॉल करें',
       ctaProducts: 'सभी दवाइयाँ देखें',
+      ctaWhatsappOrder: '📲 WhatsApp ऑर्डर',
+      ctaOnOrder: 'On-Order / Pre-Order',
       ctaFeatured: 'लोकप्रिय उत्पाद देखें',
+      heroBadgeOrder: '🚚 On-Order • 1 दिन में उपलब्ध',
+      heroBadgeReal: 'असली केंद्र • डोंगरा अहीर (PMBJK 23694)',
+      posterZoomHint: '🔍 पूरा पोस्टर बड़ा देखें',
+      onorderKicker: 'विशेष सेवा • डोंगरा अहीर',
+      onorderTitle: 'सारी दवाइयाँ मिलती हैं On Order — आज ऑर्डर, कल उपलब्ध!',
+      onorderDesc: 'यदि कोई दवाई तुरंत काउंटर पर उपलब्ध न हो तो चिंता न करें। WhatsApp पर पर्चा या नाम भेजें — अगले दिन शुद्ध एवं असली दवाई केंद्र पर तैयार मिलेगी।',
+      oo1Title: 'आज Order, कल दवाई (100%)',
+      oo1Desc: 'आज ऑर्डर देने पर अगले दिन 100% उपलब्धता की सुविधा।',
+      oo2Title: 'जनरल / फार्मा दवाइयाँ भी',
+      oo2Desc: 'सभी जरूरी जनरल व ब्रांडेड/फार्मा दवाइयाँ शुद्ध मानक के साथ Within 1 Day।',
+      oo3Title: 'महीने की दवाई (Pre-Order)',
+      oo3Desc: 'शुगर, बीपी, थायरॉयड व हृदय की नियमित मासिक दवाइयाँ Pre-Order पर उपलब्ध।',
+      oo4Title: 'कम रेट • सरकारी मानक',
+      oo4Desc: '100% शुद्ध दवा, सरकारी गुणवत्ता मानक — आपका विश्वास हमारी पहचान।',
+      ooBtnWa: '📲 WhatsApp पर Order / Pre-Order करें',
+      ooBtnCall: '📞 अभी कॉल करें',
+      aboutDeskCaption: '🖥️ डिजिटल बिलिंग एवं फार्मासिस्ट परामर्श काउंटर — डोंगरा अहीर',
       labelKendraCode: 'केंद्र कोड',
       labelHours: 'दुकान का समय',
       labelCatalogCount: 'उपलब्ध उत्पाद',
@@ -78,13 +98,33 @@
       showingPrefix: 'कुल दिखाए गए उत्पाद:',
     },
     en: {
+      navOnOrder: 'On-Order',
       navFeatured: 'Popular',
       navProducts: 'All Medicines',
       navAbout: 'About',
       navContact: 'Contact',
       navCallBtn: '📞 Call Us',
       ctaProducts: 'Browse All Medicines',
+      ctaWhatsappOrder: '📲 Order on WhatsApp',
+      ctaOnOrder: 'On-Order / Pre-Order',
       ctaFeatured: 'See Popular Products',
+      heroBadgeOrder: '🚚 On-Order • Next-Day Ready',
+      heroBadgeReal: 'Real Store • Dongra Ahir (PMBJK 23694)',
+      posterZoomHint: '🔍 View Full Poster',
+      onorderKicker: 'Special Service • Dongra Ahir',
+      onorderTitle: 'All Medicines Available On Order — Order Today, Get Tomorrow!',
+      onorderDesc: 'If any medicine isn’t on the shelf right now, send your prescription or medicine name on WhatsApp — we arrange genuine stock within 1 day.',
+      oo1Title: 'Order Today, Get Tomorrow',
+      oo1Desc: '100% next-day arrangement for medicines ordered today.',
+      oo2Title: 'General & Pharma Too',
+      oo2Desc: 'Genuine general and pharma medicines arranged Within 1 Day.',
+      oo3Title: 'Monthly Pre-Order',
+      oo3Desc: 'Convenient monthly Pre-Order for regular diabetes, BP, thyroid & cardiac medicines.',
+      oo4Title: 'Low Cost • Govt. Standards',
+      oo4Desc: 'Quality-tested medicines at affordable rates — your trust is our identity.',
+      ooBtnWa: '📲 Order / Pre-Order on WhatsApp',
+      ooBtnCall: '📞 Call Now',
+      aboutDeskCaption: '🖥️ Digital Billing & Pharmacist Consultation Desk — Dongra Ahir',
       labelKendraCode: 'Kendra Code',
       labelHours: 'Store Timings',
       labelCatalogCount: 'Products Listed',
@@ -250,6 +290,25 @@
     const stripEmail = document.getElementById('stripEmailValue');
     stripEmail.textContent = cfg.contact.email;
     stripEmail.href = `mailto:${cfg.contact.email}`;
+
+    const heroWa = document.getElementById('heroWhatsappBtn');
+    if (heroWa) {
+      heroWa.href = buildWhatsAppUrl(
+        isHi
+          ? 'नमस्ते! मुझे दवाई की जानकारी / ऑर्डर करना है।'
+          : 'Hello! I would like to check availability / order medicines.'
+      );
+    }
+    const ooWa = document.getElementById('onOrderWaBtn');
+    if (ooWa) {
+      ooWa.href = buildWhatsAppUrl(
+        isHi
+          ? 'नमस्ते! मैं On-Order / मासिक Pre-Order पर दवाई मंगवाना चाहता/चाहती हूँ।'
+          : 'Hello! I would like to place an On-Order / Monthly Pre-Order for medicines.'
+      );
+    }
+    const ooCall = document.getElementById('onOrderCallBtn');
+    if (ooCall) ooCall.href = `tel:${cfg.contact.phone}`;
 
     document.getElementById('footerStoreName').textContent = storeTitle;
     document.getElementById('footerScheme').textContent = cfg.store.schemeName;
@@ -528,8 +587,32 @@
     document.getElementById('productModal').addEventListener('click', (e) => {
       if (e.target.id === 'productModal') closeModal();
     });
+    const posterLightbox = document.getElementById('posterLightbox');
+    const openPosterLightbox = () => {
+      if (!posterLightbox) return;
+      posterLightbox.classList.add('is-open');
+      posterLightbox.setAttribute('aria-hidden', 'false');
+    };
+    const closePosterLightbox = () => {
+      if (!posterLightbox) return;
+      posterLightbox.classList.remove('is-open');
+      posterLightbox.setAttribute('aria-hidden', 'true');
+    };
+    const posterZoomBtn = document.getElementById('posterZoomBtn');
+    if (posterZoomBtn) posterZoomBtn.addEventListener('click', openPosterLightbox);
+    const posterLightboxClose = document.getElementById('posterLightboxClose');
+    if (posterLightboxClose) posterLightboxClose.addEventListener('click', closePosterLightbox);
+    if (posterLightbox) {
+      posterLightbox.addEventListener('click', (e) => {
+        if (e.target === posterLightbox) closePosterLightbox();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        closeModal();
+        closePosterLightbox();
+      }
     });
 
     document.getElementById('inquiryForm').addEventListener('submit', (e) => {

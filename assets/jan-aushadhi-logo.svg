@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Jan Aushadhi Logo">
+  <defs>
+    <linearGradient id="jaGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="jaOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B00"/>
+      <stop offset="100%" stop-color="#E64A00"/>
+    </linearGradient>
+    <linearGradient id="jaGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="jaBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B5ED7"/>
+      <stop offset="100%" stop-color="#002F87"/>
+    </linearGradient>
+  </defs>
+  <!-- Clean white rounded badge -->
+  <rect x="2" y="2" width="116" height="116" rx="26" fill="#FFFFFF" stroke="#D9E5E1" stroke-width="3"/>
+  <!-- Top Green 3-Leaf Sprout -->
+  <path d="M60 60 C55 48, 40 38, 39 27 C39 21, 45 20, 50 26 C53 30, 55 36, 56 41 C56 29, 56 14, 60 14 C64 14, 64 29, 64 41 C65 36, 67 30, 70 26 C75 20, 81 21, 81 27 C80 38, 65 48, 60 60 Z" fill="url(#jaGreen)"/>
+  <!-- Center Golden Flame / Drop -->
+  <path d="M60 62 C64 71, 74 79, 73 91 C72 99, 65 106, 60 109 C55 106, 48 99, 47 91 C46 79, 56 71, 60 62 Z" fill="url(#jaGold)"/>
+  <!-- Left Orange Person -->
+  <circle cx="33" cy="54" r="8.5" fill="url(#jaOrange)"/>
+  <path d="M51 107 C32 99, 17 81, 18 59 C16 53, 14 45, 19 36 C22 43, 21 51, 24 59 C26 65, 29 67, 34 65 C41 62, 46 57, 50 51 C54 57, 54 63, 47 71 C39 80, 39 92, 51 107 Z" fill="url(#jaOrange)"/>
+  <!-- Right Royal Blue Person -->
+  <circle cx="87" cy="54" r="8.5" fill="url(#jaBlue)"/>
+  <path d="M69 107 C88 99, 103 81, 102 59 C104 53, 106 45, 101 36 C98 43, 99 51, 96 59 C94 65, 91 67, 86 65 C79 62, 74 57, 70 51 C66 57, 66 63, 73 71 C81 80, 81 92, 69 107 Z" fill="url(#jaBlue)"/>
+</svg>
