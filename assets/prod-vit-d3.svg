@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Vitamin D3 Oral Solution Syrup">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF3"/>
+      <stop offset="100%" stop-color="#F7F0CE"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="472" cy="148" r="88" fill="#FDE047" opacity="0.28"/>
+  <ellipse cx="290" cy="404" rx="135" ry="18" fill="#854D0E" opacity="0.14"/>
+  <!-- Syrup / Oral Shot Bottle -->
+  <rect x="220" y="96" width="110" height="44" rx="10" fill="#0B6E5B"/>
+  <path d="M214 140 h122 l28 46 v198 a22 22 0 0 1 -22 22 h-134 a22 22 0 0 1 -22 -22 v-198 z" fill="url(#sun)"/>
+  <rect x="186" y="218" width="178" height="122" fill="#FFFFFF"/>
+  <rect x="186" y="218" width="178" height="12" fill="#0B6E5B"/>
+  <text x="275" y="266" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="800" fill="#854D0E">VITAMIN D3</text>
+  <text x="275" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#0B6E5B">60,000 IU</text>
+  <text x="275" y="316" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#4A625C">ORAL SOLUTION / SYRUP</text>
+  <!-- Golden Dropper -->
+  <rect x="424" y="220" width="54" height="170" rx="16" fill="#FFFFFF" stroke="#E5D59B" stroke-width="2"/>
+  <rect x="434" y="292" width="34" height="84" rx="10" fill="#FACC15" opacity="0.85"/>
+  <rect x="438" y="166" width="26" height="54" rx="12" fill="#0B6E5B"/>
+  <!-- Golden Drop -->
+  <path d="M518 286 C518 286 544 322 544 342 a26 26 0 1 1 -52 0 c0 -20 26 -56 26 -56 z" fill="url(#sun)"/>
+</svg>

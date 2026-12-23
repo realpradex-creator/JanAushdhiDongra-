@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>DI & Drug License Compliance Sheet — PMBJK 23694 डोंगरा अहीर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B6E5B'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6v-6z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title" id="compHeaderTitle">जनऔषधि केंद्र डोंगरा अहीर</span>
+          <span class="brand__subtitle">Official License &amp; DI Verification Record</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-toggle__btn is-active" id="langHiBtn">हिंदी</button>
+          <button type="button" class="lang-toggle__btn" id="langEnBtn">EN</button>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm no-print" id="printComplianceBtn">🖨️ Print / Save PDF</button>
+        <a href="index.html" class="btn btn--secondary btn--sm no-print">← मुख्य वेबसाइट</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="compliance">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-header__kicker" id="compKicker">पारदर्शिता एवं निरीक्षण</span>
+            <h1 class="section-header__title" id="compTitle" style="font-size:clamp(1.6rem,3vw,2.2rem);">ड्रग लाइसेंस और DI (Drug Inspector) विवरण</h1>
+            <p class="section-header__desc" id="compDesc">ड्रग इंस्पेक्टर (DI) एवं आधिकारिक सत्यापन हेतु केंद्र के सभी पंजीकरण नंबर, फार्मासिस्ट विवरण और लाइसेंस जानकारी एक ही प्रिंट-रेडी पेज पर।</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm no-print" id="printComplianceBtn2">🖨️ प्रिंट / PDF सेव करें</button>
+        </div>
+
+        <div class="compliance-layout">
+          <div class="compliance-sheet">
+            <div class="compliance-sheet__header">
+              <div>
+                <h2 class="compliance-sheet__title" id="sheetStoreName">प्रधानमंत्री जनऔषधि केंद्र — डोंगरा अहीर</h2>
+                <p class="compliance-sheet__sub" id="sheetUpdated">अंतिम अपडेट: —</p>
+              </div>
+              <span class="badge badge--otc" id="sheetBadge">ऑनलाइन सत्यापित रिकॉर्ड</span>
+            </div>
+            <table class="compliance-table">
+              <tbody id="complianceTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="docs-panel">
+            <div class="docs-card">
+              <h3 class="docs-card__title" id="docsCardTitle">दस्तावेज़ (Uploaded Certificates)</h3>
+              <ul class="doc-list" id="docList"></ul>
+            </div>
+
+            <div class="policy-note">
+              <strong id="policyTitle">वैधानिक सूचना (Schedule H / H1 / X Policy)</strong>
+              <span id="policyText"></span>
+            </div>
+
+            <div class="docs-card no-print">
+              <h3 class="docs-card__title">तुरंत संपर्क (Official Contact)</h3>
+              <p style="margin:0 0 12px;font-size:0.86rem;color:var(--ink-muted);" id="quickContactText">—</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn--primary btn--sm" id="compCallBtn" href="tel:+917703935931">📞 कॉल करें</a>
+                <a class="btn btn--secondary btn--sm" id="compEmailBtn" href="mailto:janaushadhidongra@gmail.com">✉️ Gmail भेजें</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span id="footerCopy">© 2026 Pradhan Mantri Jan Aushadhi Kendra, Dongra Ahir (PMBJK 23694)</span>
+      <a href="index.html" style="color:#D7E5E1;font-weight:700;">← वापस मुख्य वेबसाइट पर जाएँ</a>
+    </div>
+  </footer>
+
+  <script src="js/compliance.js"></script>
+</body>
+</html>

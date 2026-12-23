@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Povidone Iodine Antiseptic Solution and Ointment">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7FBF9"/>
+      <stop offset="100%" stop-color="#E7F2EE"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C2D12"/>
+      <stop offset="45%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#5C1F0A"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4ECE9"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="230" cy="406" rx="108" ry="18" fill="#0F2A24" opacity="0.13"/>
+  <ellipse cx="445" cy="406" rx="76" ry="14" fill="#0F2A24" opacity="0.12"/>
+  <!-- Antiseptic Amber Bottle -->
+  <rect x="195" y="102" width="70" height="40" rx="8" fill="#0B6E5B"/>
+  <path d="M192 142 h76 l26 42 v204 a20 20 0 0 1 -20 20 h-88 a20 20 0 0 1 -20 -20 v-204 z" fill="url(#amber)"/>
+  <rect x="166" y="218" width="128" height="126" fill="#FFFFFF"/>
+  <rect x="166" y="218" width="128" height="14" fill="#B45309"/>
+  <path d="M222 246 h16 v12 h12 v16 h-12 v12 h-16 v-12 h-12 v-16 h12 z" fill="#B45309"/>
+  <text x="230" y="308" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" font-weight="800" fill="#14231F">POVIDONE</text>
+  <text x="230" y="326" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="800" fill="#B45309">IODINE 10%</text>
+  <rect x="178" y="190" width="12" height="186" rx="6" fill="#FFFFFF" opacity="0.18"/>
+  <!-- Ointment Tube -->
+  <polygon points="392,162 498,162 474,358 416,358" fill="url(#tube)" stroke="#C8D7D2" stroke-width="2"/>
+  <rect x="386" y="148" width="118" height="18" rx="4" fill="#D5E3DF"/>
+  <rect x="424" y="358" width="42" height="40" rx="6" fill="#0B6E5B"/>
+  <polygon points="402,226 488,226 481,302 409,302" fill="#FEF3C7"/>
+  <text x="445" y="262" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#92400E">IODINE 5%</text>
+  <text x="445" y="280" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#78350F">OINTMENT</text>
+</svg>

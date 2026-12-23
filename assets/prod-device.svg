@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Medical Devices and Diagnostics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2F7FA"/>
+      <stop offset="100%" stop-color="#DCE8EF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="320" cy="404" rx="170" ry="20" fill="#0F2A24" opacity="0.1"/>
+  <!-- Glucometer / Digital Monitor -->
+  <rect x="195" y="110" width="160" height="260" rx="28" fill="#FFFFFF" stroke="#C4D4DC" stroke-width="3"/>
+  <rect x="218" y="140" width="114" height="92" rx="14" fill="#0B6E5B"/>
+  <text x="275" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF">98.6</text>
+  <circle cx="275" cy="294" r="30" fill="#E3F2EE" stroke="#0B6E5B" stroke-width="4"/>
+  <path d="M266 294 h18 M275 285 v18" stroke="#0B6E5B" stroke-width="4" stroke-linecap="round"/>
+  <!-- Thermometer -->
+  <g transform="rotate(18 455 245)">
+    <rect x="434" y="96" width="42" height="260" rx="21" fill="#FFFFFF" stroke="#C4D4DC" stroke-width="2"/>
+    <rect x="444" y="160" width="22" height="62" rx="6" fill="#0B6E5B"/>
+    <rect x="449" y="344" width="12" height="32" rx="6" fill="#9CA3AF"/>
+  </g>
+</svg>

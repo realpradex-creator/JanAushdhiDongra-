@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        फॉर्म भरकर **Submit new issue** दबाएँ। GitHub Action अपने आप इस दवाई को वेबसाइट पर लाइव कर देगा! (सिर्फ़ repo owner/collaborator के लिए काम करता है।)
+        🔒 **Owner Only (`realpradex-creator`)**: यह ऑटोमेशन केवल रिपॉजिटरी मालिक के अकाउंट पर ही काम करता है। किसी और के द्वारा भरा गया फॉर्म वेबसाइट पर कोई बदलाव नहीं कर सकता।
   - type: input
     id: drug_code
     attributes:

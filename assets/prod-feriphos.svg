@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Iron and Folic Acid Health Tonic Syrup">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF4F5"/>
+      <stop offset="100%" stop-color="#F6E1E4"/>
+    </linearGradient>
+    <linearGradient id="tonic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7F1D1D"/>
+      <stop offset="48%" stop-color="#B91C1C"/>
+      <stop offset="100%" stop-color="#5B1212"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="275" cy="404" rx="115" ry="18" fill="#5B1212" opacity="0.14"/>
+  <ellipse cx="448" cy="404" rx="58" ry="12" fill="#5B1212" opacity="0.12"/>
+  <!-- Syrup Bottle -->
+  <rect x="235" y="96" width="80" height="42" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+  <path d="M230 138 h90 l32 48 v196 a20 20 0 0 1 -20 20 h-114 a20 20 0 0 1 -20 -20 v-196 z" fill="url(#tonic)"/>
+  <rect x="198" y="216" width="154" height="124" fill="#FFFFFF"/>
+  <rect x="198" y="216" width="154" height="14" fill="#991B1B"/>
+  <text x="275" y="264" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="800" fill="#991B1B">FERIPHOS</text>
+  <text x="275" y="288" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#0B6E5B">IRON &amp; FOLIC ACID</text>
+  <text x="275" y="310" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#4A625C">HEALTH TONIC • 200 ml</text>
+  <rect x="212" y="188" width="12" height="190" rx="6" fill="#FFFFFF" opacity="0.18"/>
+  <!-- Measuring Cap -->
+  <polygon points="402,326 494,326 482,398 414,398" fill="#FFFFFF" fill-opacity="0.88" stroke="#D1D5DB" stroke-width="2"/>
+  <polygon points="410,362 486,362 482,396 414,396" fill="#B91C1C" opacity="0.82"/>
+</svg>
