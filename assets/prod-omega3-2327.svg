@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Omega-3 Bilberry Lutein Zeaxanthin Vitamin D3 30 Caps PMBI 2327">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    
+    <linearGradient id="jar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="28%" stop-color="#FFFBEB"/>
+      <stop offset="76%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="320" cy="430" rx="220" ry="18" fill="#0F172A" opacity="0.06"/>
+  
+  <ellipse cx="320" cy="422" rx="116" ry="17" fill="#0F172A" opacity="0.14"/>
+  <g filter="url(#sh)">
+    <rect x="242" y="64" width="156" height="54" rx="12" fill="#1E3A8A"/>
+    <rect x="256" y="72" width="128" height="6" rx="3" fill="#FFFFFF" opacity="0.24"/>
+    <rect x="220" y="114" width="200" height="302" rx="28" fill="url(#jar)" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="220" y="170" width="200" height="196" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="220" y="170" width="200" height="44" fill="#1D4ED8"/>
+    <rect x="238" y="128" width="14" height="270" rx="7" fill="#FFFFFF" opacity="0.32"/>
+  </g>
+  <text x="320" y="197" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">PMBI CODE: 2327</text>
+  <text x="320" y="246" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="20" font-weight="800" fill="#0F172A">Omega-3 &amp; Eye</text>
+  <text x="320" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#1D4ED8">Lutein • Bilberry</text>
+  <text x="320" y="300" text-anchor="middle" font-family="Noto Sans Devanagari, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#475569">ओमेगा-3 • आंख व हार्ट केयर</text>
+  <text x="320" y="324" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748B">Zeaxanthin • Beta-carotene • D3</text>
+  <rect x="256" y="336" width="128" height="22" rx="11" fill="#1D4ED8" opacity="0.12"/>
+  <text x="320" y="351" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#1D4ED8">30 CAPSULES</text>
+
+</svg>

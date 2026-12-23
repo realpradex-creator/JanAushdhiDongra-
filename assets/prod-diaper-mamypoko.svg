@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="MamyPoko Pants Extra Absorb M 20">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEFCE8"/>
+      <stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <ellipse cx="320" cy="430" rx="220" ry="18" fill="#0F172A" opacity="0.06"/>
+  
+  <ellipse cx="320" cy="422" rx="168" ry="18" fill="#0F172A" opacity="0.14"/>
+  <!-- Handle & Soft Pouch -->
+  <g filter="url(#sh)">
+    <path d="M250 86 Q320 44 390 86" fill="none" stroke="#0369A1" stroke-width="10" stroke-linecap="round"/>
+    <rect x="166" y="82" width="308" height="332" rx="28" fill="#0EA5E9"/>
+    <rect x="166" y="82" width="308" height="90" rx="28" fill="#0369A1"/>
+    <rect x="166" y="138" width="308" height="34" fill="#0369A1"/>
+    <!-- Curved white front panel -->
+    <path d="M166 206 Q320 176 474 206 L474 378 Q474 414 438 414 L202 414 Q166 414 166 378 Z" fill="#FFFFFF"/>
+    <!-- Decorative accent band -->
+    <rect x="166" y="358" width="308" height="56" rx="22" fill="#EAB308"/>
+    <rect x="166" y="358" width="308" height="22" fill="#EAB308"/>
+    <!-- Size badge circle -->
+    <circle cx="416" cy="244" r="34" fill="#0369A1"/>
+  </g>
+  <text x="320" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" fill="#FFFFFF">MAMYPOKO</text>
+  <text x="320" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" opacity="0.92">12-HOUR ABSORPTION PANTS</text>
+  <text x="416" y="250" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="19" font-weight="800" fill="#FFFFFF">M</text>
+  <text x="284" y="250" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="800" fill="#0F172A">Extra Absorb</text>
+  <text x="284" y="280" text-anchor="middle" font-family="Noto Sans Devanagari, Arial, sans-serif" font-size="15" font-weight="700" fill="#475569">मैमीपोको पैंट्स (M-20)</text>
+  <!-- Small diaper icon -->
+  <path d="M236 306 L332 306 Q336 334 310 344 Q284 352 258 344 Q232 334 236 306 Z" fill="#0EA5E9" opacity="0.18" stroke="#0EA5E9" stroke-width="2"/>
+  <rect x="234" y="310" width="16" height="8" rx="3" fill="#0369A1"/>
+  <rect x="318" y="310" width="16" height="8" rx="3" fill="#0369A1"/>
+  <text x="320" y="392" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">20 PANTS • 7–12 kg</text>
+
+</svg>

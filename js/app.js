@@ -373,17 +373,21 @@
     const saveRs = mrp > price ? Math.round(mrp - price) : 0;
     const savePct = calcSavingsPct(mrp, price);
     if (!mrp || mrp <= price) return '';
+    const isRetail = /^(RETAIL-|DERMA-|CARE-)/i.test(String(p.drugCode || ''));
+    const kendraLabel = isRetail
+      ? (isHi ? 'हमारे केंद्र पर (Store Price)' : 'At Our Store')
+      : (isHi ? 'जनऔषधि (Same Formula)' : 'Jan Aushadhi (Same)');
     const brandNote = p.compareBrand
-      ? `<span class="compare-brand">${isHi ? 'समान उत्पाद तुलना' : 'Equivalent'}: ${esc(p.compareBrand)}</span>`
+      ? `<span class="compare-brand">${isRetail ? (isHi ? 'तुलना' : 'MRP Ref') : (isHi ? 'समान उत्पाद तुलना' : 'Equivalent')}: ${esc(p.compareBrand)}</span>`
       : '';
     return `
       <div class="compare-box">
         <div class="compare-row compare-row--outside">
-          <span>${isHi ? 'बाहर (Branded)' : 'Outside (Branded)'}</span>
+          <span>${isRetail ? (isHi ? 'बाहर MRP' : 'Market MRP') : (isHi ? 'बाहर (Branded)' : 'Outside (Branded)')}</span>
           <strong>₹${mrp.toFixed(mrp % 1 === 0 ? 0 : 2)}</strong>
         </div>
         <div class="compare-row compare-row--kendra">
-          <span>${isHi ? 'जनऔषधि (Same Formula)' : 'Jan Aushadhi (Same)'}</span>
+          <span>${kendraLabel}</span>
           <strong>₹${price.toFixed(price % 1 === 0 ? 0 : 2)}</strong>
         </div>
         ${brandNote}
