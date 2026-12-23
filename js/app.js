@@ -372,8 +372,19 @@
     const price = Number(p.price) || 0;
     const saveRs = mrp > price ? Math.round(mrp - price) : 0;
     const savePct = calcSavingsPct(mrp, price);
-    if (!mrp || mrp <= price) return '';
     const isRetail = /^(RETAIL-|DERMA-|CARE-)/i.test(String(p.drugCode || ''));
+    if (!mrp || mrp <= price) {
+      if (!price) return '';
+      return `
+        <div class="compare-box">
+          <div class="compare-row compare-row--kendra">
+            <span>${isRetail ? (isHi ? 'पैकेट MRP (Store Price)' : 'Pack MRP (Store Price)') : (isHi ? 'जनऔषधि MRP' : 'Jan Aushadhi MRP')}</span>
+            <strong>₹${price.toFixed(price % 1 === 0 ? 0 : 2)}</strong>
+          </div>
+          ${p.compareBrand ? `<span class="compare-brand">${esc(p.compareBrand)}</span>` : ''}
+        </div>
+      `;
+    }
     const kendraLabel = isRetail
       ? (isHi ? 'हमारे केंद्र पर (Store Price)' : 'At Our Store')
       : (isHi ? 'जनऔषधि (Same Formula)' : 'Jan Aushadhi (Same)');

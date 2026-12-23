@@ -25,10 +25,10 @@
     <!-- White info label -->
     <rect x="256" y="218" width="98" height="120" rx="10" fill="#FFFFFF"/>
   </g>
-  <rect x="122" y="138" width="130" height="26" rx="13" fill="#991B1B"/>
-  <text x="187" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">PMBI CODE: 1626</text>
-  <rect x="122" y="172" width="38" height="22" rx="6" fill="#DC2626"/>
-  <text x="141" y="187" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">Rx</text>
+  <rect x="88" y="138" width="136" height="26" rx="13" fill="#991B1B"/>
+  <text x="156" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF">PMBI CODE: 1626</text>
+  <rect x="88" y="172" width="38" height="22" rx="6" fill="#DC2626"/>
+  <text x="107" y="187" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">Rx</text>
   <text x="305" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#0F172A">Formoterol 6</text>
   <text x="305" y="266" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#DC2626">Budesonide 200</text>
   <text x="305" y="288" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748B">mcg / puff</text>
