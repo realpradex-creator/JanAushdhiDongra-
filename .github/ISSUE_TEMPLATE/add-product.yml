@@ -1,0 +1,99 @@
+name: "➕ Add New Product / नई दवाई जोड़ें"
+description: "Fill this form to automatically add or update a medicine on the live website."
+title: "[Product] "
+labels: ["add-product"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        फॉर्म भरकर **Submit new issue** दबाएँ। GitHub Action अपने आप इस दवाई को वेबसाइट पर लाइव कर देगा! (सिर्फ़ repo owner/collaborator के लिए काम करता है।)
+  - type: input
+    id: drug_code
+    attributes:
+      label: Drug Code (ड्रग कोड)
+      placeholder: "JA-017"
+    validations:
+      required: false
+  - type: input
+    id: product_name
+    attributes:
+      label: Product Name (दवाई का नाम — English)
+      placeholder: "Ibuprofen Tablets IP 400mg"
+    validations:
+      required: true
+  - type: input
+    id: hindi_name
+    attributes:
+      label: Hindi Name (हिंदी नाम)
+      placeholder: "इबुप्रोफेन 400mg टैबलेट"
+    validations:
+      required: false
+  - type: input
+    id: composition
+    attributes:
+      label: Composition / Salt (सॉल्ट)
+      placeholder: "Ibuprofen IP 400mg"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category (श्रेणी)
+      options:
+        - "Fever & Pain"
+        - "Diabetes"
+        - "Heart & BP"
+        - "Gastric"
+        - "Antibiotics"
+        - "Vitamins"
+        - "Personal Care"
+        - "Medical Devices"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: pack_size
+    attributes:
+      label: Pack Size (पैक साइज)
+      placeholder: "10 Tablets / Strip"
+    validations:
+      required: true
+  - type: input
+    id: mrp
+    attributes:
+      label: Market MRP (₹ बाजार कीमत)
+      placeholder: "28.00"
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Janaushadhi Price (₹ जनऔषधि कीमत)
+      placeholder: "7.00"
+    validations:
+      required: true
+  - type: dropdown
+    id: prescription
+    attributes:
+      label: Prescription Required (क्या पर्चा आवश्यक है?)
+      options:
+        - "No (OTC / General)"
+        - "Yes (Schedule H Rx)"
+    validations:
+      required: true
+  - type: dropdown
+    id: in_stock
+    attributes:
+      label: In Stock (स्टॉक स्थिति)
+      options:
+        - "Yes (In Stock)"
+        - "No (Out of Stock)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description (संक्षिप्त विवरण)
+      placeholder: "Short note on usage..."
+    validations:
+      required: false

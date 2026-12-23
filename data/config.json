@@ -1,0 +1,105 @@
+{
+  "isConfigured": false,
+  "lastUpdated": "2026-12-23",
+  "store": {
+    "nameEn": "Pradhan Mantri Bhartiya Janaushadhi Kendra",
+    "nameHi": "प्रधानमंत्री भारतीय जनऔषधि केंद्र",
+    "branchEn": "Dongra",
+    "branchHi": "डोंगरा",
+    "taglineEn": "Quality Generic Medicines at Affordable Prices — Verified & Transparent",
+    "taglineHi": "सस्ती दरों पर गुणवत्तापूर्ण जेनेरिक दवाइयाँ — प्रमाणित एवं पारदर्शी",
+    "kendraCode": "PMBJK-XXXXX (अपना केंद्र कोड भरें)",
+    "schemeName": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana (PMBJP) — PMBI, Dept. of Pharmaceuticals, Govt. of India",
+    "establishedYear": "2026"
+  },
+  "contact": {
+    "phone": "+91-98XXXXXXXX",
+    "altPhone": "",
+    "whatsapp": "9198XXXXXXXX",
+    "email": "janaushadhidongra@gmail.com",
+    "emergencyPhone": "+91-98XXXXXXXX",
+    "addressEn": "Main Market Road, Dongra, District — (Update District), State — (Update State), PIN — XXXXXX",
+    "addressHi": "मुख्य बाज़ार रोड, डोंगरा, जिला — (अपना जिला लिखें), राज्य — (अपना राज्य लिखें), पिन कोड — XXXXXX",
+    "timingsEn": "Monday – Sunday: 9:00 AM – 9:00 PM",
+    "timingsHi": "सोमवार – रविवार: सुबह 9:00 – रात 9:00 बजे",
+    "weeklyOffEn": "Open All 7 Days (Emergency Available)",
+    "weeklyOffHi": "सप्ताह के सभी 7 दिन खुला",
+    "mapsUrl": "https://maps.google.com/?q=Dongra+Jan+Aushadhi+Kendra"
+  },
+  "compliance": {
+    "proprietorName": "Enter Proprietor / Licensee Name",
+    "pharmacistName": "Enter Registered Pharmacist Name",
+    "pharmacistQualification": "D.Pharm / B.Pharm (Update)",
+    "pharmacistRegNo": "SPC-XXXXXX (State Pharmacy Council No.)",
+    "pharmacistRegValidUpto": "DD-MM-YYYY",
+    "drugLicenseForm20": "DL-20-XXXXXX (Non-Schedule Retail)",
+    "drugLicenseForm21": "DL-21-XXXXXX (Schedule Retail)",
+    "drugLicenseWholesale": "Not Applicable / Optional",
+    "drugLicenseIssueDate": "DD-MM-YYYY",
+    "drugLicenseValidUpto": "DD-MM-YYYY",
+    "issuingAuthority": "Drug Control Department / Office of the Licensing Authority",
+    "diOfficeContact": "Enter Area Drug Inspector Office Name & Contact (Optional)",
+    "gstin": "XXAAAAX0000A1ZX",
+    "fssaiNo": "Optional (for Health Supplements / Nutraceuticals)",
+    "udyamNo": "UDYAM-XX-00-0000000",
+    "shopActNo": "Optional (Shop & Establishment Reg. No.)",
+    "coldChainAvailable": "Yes — Dedicated Pharmacy Refrigerator Maintained (2°C to 8°C)",
+    "schedulePolicyEn": "Schedule H, H1, and X medicines are dispensed strictly against a valid prescription from a Registered Medical Practitioner (RMP) in accordance with the Drugs and Cosmetics Act, 1940 & Rules, 1945.",
+    "schedulePolicyHi": "शेड्यूल H, H1 एवं X की दवाइयाँ ड्रग्स एंड कॉस्मेटिक्स एक्ट, 1940 के अनुसार केवल पंजीकृत चिकित्सक (RMP) के वैध पर्चे (Prescription) पर ही दी जाती हैं।"
+  },
+  "documents": [
+    {
+      "id": "dl-20",
+      "titleEn": "Retail Drug License — Form 20",
+      "titleHi": "रिटेल ड्रग लाइसेंस — फॉर्म 20",
+      "descriptionEn": "Official retail sale license for non-schedule drugs.",
+      "fileUrl": "docs/drug-license-form-20.pdf",
+      "available": false
+    },
+    {
+      "id": "dl-21",
+      "titleEn": "Retail Drug License — Form 21",
+      "titleHi": "रिटेल ड्रग लाइसेंस — फॉर्म 21",
+      "descriptionEn": "Official retail sale license for Schedule C, C(1) and X/H drugs.",
+      "fileUrl": "docs/drug-license-form-21.pdf",
+      "available": false
+    },
+    {
+      "id": "pharmacist-cert",
+      "titleEn": "Registered Pharmacist Certificate",
+      "titleHi": "पंजीकृत फार्मासिस्ट प्रमाण पत्र",
+      "descriptionEn": "State Pharmacy Council Registration Certificate of the pharmacist on duty.",
+      "fileUrl": "docs/pharmacist-certificate.pdf",
+      "available": false
+    },
+    {
+      "id": "pmbjk-cert",
+      "titleEn": "PMBJK Authorization / Kendra Code Letter",
+      "titleHi": "जनऔषधि केंद्र अनुमति / कोड प्रमाण पत्र",
+      "descriptionEn": "Authorization letter issued by PMBI (Pharmaceuticals & Medical Devices Bureau of India).",
+      "fileUrl": "docs/pmbjk-authorization.pdf",
+      "available": false
+    },
+    {
+      "id": "gst-cert",
+      "titleEn": "GST Registration Certificate",
+      "titleHi": "जीएसटी (GST) पंजीकरण प्रमाण पत्र",
+      "descriptionEn": "Valid GSTIN certificate for transparent billing and tax compliance.",
+      "fileUrl": "docs/gst-certificate.pdf",
+      "available": false
+    },
+    {
+      "id": "fssai-cert",
+      "titleEn": "FSSAI / Udyam Certificate (Optional)",
+      "titleHi": "FSSAI / उद्यम प्रमाण पत्र (वैकल्पिक)",
+      "descriptionEn": "Food safety registration for nutraceuticals and protein supplements.",
+      "fileUrl": "docs/fssai-udyam-certificate.pdf",
+      "available": false
+    }
+  ],
+  "github": {
+    "owner": "realpradex-creator",
+    "repo": "JanAushdhiDongra-",
+    "branch": "main"
+  }
+}

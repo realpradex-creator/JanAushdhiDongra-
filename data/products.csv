@@ -1,0 +1,5 @@
+drugCode,name,nameHi,composition,category,packSize,mrp,price,prescriptionRequired,schedule,inStock,manufacturer,storage,description
+JA-001,Paracetamol Tablets IP 500mg,पैरासिटामोल टैबलेट 500mg,Paracetamol IP 500mg,Fever & Pain,10 Tablets / Strip,18.00,6.00,false,OTC,true,PMBI Generic,Store below 30°C in a dry place,"Effective relief for fever, headache, body ache, and mild pain."
+JA-002,Metformin Hydrochloride 500mg,मेटफॉर्मिन 500mg टैबलेट,Metformin Hydrochloride IP 500mg (SR),Diabetes,10 Tablets / Strip,45.00,12.00,true,H,true,PMBI Generic,Store in a cool dry place away from light,First-line medicine to help control blood sugar levels in Type 2 diabetes.
+JA-003,Pantoprazole Gastro-Resistant 40mg,पैंटोप्राज़ोल 40mg टैबलेट,Pantoprazole Sodium IP 40mg,Gastric,10 Tablets / Strip,98.00,15.00,true,H,true,PMBI Generic,Protect from moisture store below 25°C,"Reduces excess stomach acid for acidity, GERD, and gastric ulcer relief."
+JA-004,Amlodipine Besilate Tablets 5mg,एमलोडिपिन 5mg टैबलेट,Amlodipine Besilate IP 5mg,Heart & BP,10 Tablets / Strip,55.00,8.00,true,H,true,PMBI Generic,Store below 30°C,Helps manage high blood pressure and prevent chest pain (angina).

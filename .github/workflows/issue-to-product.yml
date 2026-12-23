@@ -1,0 +1,56 @@
+name: Auto-Add Product from Issue Form
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add-product:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'add-product') &&
+      (github.event.issue.author_association == 'OWNER' ||
+       github.event.issue.author_association == 'MEMBER' ||
+       github.event.issue.author_association == 'COLLABORATOR')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parse issue form and update products.json
+        id: parse
+        run: python3 scripts/issue_to_product.py
+
+      - name: Commit and push updated products.json
+        env:
+          PRODUCT_ACTION: ${{ steps.parse.outputs.action }}
+          DRUG_CODE: ${{ steps.parse.outputs.drug_code }}
+        run: |
+          if git diff --quiet data/products.json; then
+            echo "No changes in data/products.json."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/products.json
+            git commit -m "chore: ${PRODUCT_ACTION} product ${DRUG_CODE} via Issue form"
+            git push
+          fi
+
+      - name: Comment and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PRODUCT_ACTION: ${{ steps.parse.outputs.action }}
+          DRUG_CODE: ${{ steps.parse.outputs.drug_code }}
+          PRODUCT_NAME: ${{ steps.parse.outputs.product_name }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "✅ **${PRODUCT_ACTION} successfully!** \`${DRUG_CODE}\` — **${PRODUCT_NAME}** has been saved to \`data/products.json\`. Your live GitHub Pages site will refresh automatically in ~30–45 seconds."
+          gh issue close "$ISSUE_NUMBER"

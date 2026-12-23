@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Admin Panel — जनऔषधि केंद्र डोंगरा</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B6E5B'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    .admin-main { padding: 32px 0 64px; }
+    .admin-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .admin-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .admin-panel[hidden] { display: none; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .form-full { grid-column: 1 / -1; }
+    .admin-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .admin-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.86rem; }
+    .admin-table th, .admin-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .admin-table th { background: var(--surface-tint); font-weight: 700; color: var(--ink-muted); }
+    .admin-table tr:last-child td { border-bottom: none; }
+    .status-box { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.88rem; margin-bottom: 16px; border: 1px solid var(--border); background: var(--bg); }
+    .status-box--ok { background: var(--accent-green-bg); border-color: #86EFAC; color: #166534; }
+    .status-box--err { background: var(--accent-red-bg); border-color: #FCA5A5; color: #991B1B; }
+    .gh-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: var(--surface-tint); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 22px; }
+    @media (max-width: 760px) {
+      .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6v-6z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Owner Admin Panel</span>
+          <span class="brand__subtitle">जनऔषधि केंद्र डोंगरा • ऑटो अपडेट</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn--secondary btn--sm">← लाइव वेबसाइट देखें</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <h1 style="margin:0 0 6px;font-size:1.75rem;font-weight:800;">स्टोर व प्रोडक्ट प्रबंधन (Admin)</h1>
+      <p style="margin:0 0 20px;color:var(--ink-muted);font-size:0.94rem;">यहाँ से आप नए प्रोडक्ट जोड़ सकते हैं और सभी DI लाइसेंस, संपर्क नंबर व Gmail अपडेट कर सकते हैं — बिना किसी सर्वर या लाइफटाइम चार्ज के।</p>
+
+      <!-- GitHub Connection Bar -->
+      <div class="gh-bar">
+        <div>
+          <strong style="display:block;font-size:0.92rem;">GitHub ऑटो-पब्लिश स्टेटस: <span id="ghConnStatus">ऑफ़लाइन / डाउनलोड मोड</span></strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted);">Repo: <code id="ghRepoLabel">realpradex-creator/JanAushdhiDongra-</code> (branch: <code>main</code>)</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn--primary btn--sm" id="tabBtnSync" data-tab="sync">GitHub कनेक्ट करें</button>
+          <button type="button" class="btn btn--secondary btn--sm" id="publishAllBtn">🚀 GitHub पर सेव और पब्लिश करें</button>
+        </div>
+      </div>
+
+      <div id="adminAlert" class="status-box" hidden></div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="pill is-active" data-tab="products">1. प्रोडक्ट / दवाइयाँ जोड़ें</button>
+        <button type="button" class="pill" data-tab="config">2. DI लाइसेंस, संपर्क और Gmail</button>
+        <button type="button" class="pill" data-tab="import">3. CSV बल्क इम्पोर्ट / डाउनलोड</button>
+        <button type="button" class="pill" data-tab="sync">4. GitHub टोकन सेटअप (ऑटो पब्लिश)</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS -->
+      <section id="tab-products" class="admin-panel">
+        <h2 style="margin:0 0 14px;font-size:1.15rem;font-weight:800;" id="prodFormHeading">नया प्रोडक्ट / दवाई जोड़ें</h2>
+        <form id="productForm">
+          <input type="hidden" id="editIndex" value="-1" />
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="pCode">ड्रग कोड (Drug Code)</label>
+              <input type="text" id="pCode" class="form-control" placeholder="JA-017" required />
+            </div>
+            <div class="form-group">
+              <label for="pName">दवाई का नाम (English) *</label>
+              <input type="text" id="pName" class="form-control" placeholder="Paracetamol 650mg" required />
+            </div>
+            <div class="form-group">
+              <label for="pNameHi">दवाई का नाम (हिंदी)</label>
+              <input type="text" id="pNameHi" class="form-control" placeholder="पैरासिटामोल 650mg टैबलेट" />
+            </div>
+            <div class="form-group form-full">
+              <label for="pSalt">सॉल्ट / कॉम्पोज़िशन (Composition) *</label>
+              <input type="text" id="pSalt" class="form-control" placeholder="Paracetamol IP 650mg" required />
+            </div>
+            <div class="form-group">
+              <label for="pCategory">श्रेणी (Category)</label>
+              <select id="pCategory" class="form-control">
+                <option value="Fever & Pain">Fever & Pain (बुखार और दर्द)</option>
+                <option value="Diabetes">Diabetes (शुगर)</option>
+                <option value="Heart & BP">Heart & BP (हृदय व बीपी)</option>
+                <option value="Gastric">Gastric (गैस और एसिडिटी)</option>
+                <option value="Antibiotics">Antibiotics (एंटीबायोटिक)</option>
+                <option value="Vitamins">Vitamins (विटामिन)</option>
+                <option value="Personal Care">Personal Care</option>
+                <option value="Medical Devices">Medical Devices</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pPack">पैक साइज (Pack Size)</label>
+              <input type="text" id="pPack" class="form-control" placeholder="10 Tablets / Strip" required />
+            </div>
+            <div class="form-group">
+              <label for="pSchedule">शेड्यूल (Schedule)</label>
+              <select id="pSchedule" class="form-control">
+                <option value="OTC">OTC (बिना पर्चा)</option>
+                <option value="H">Schedule H (पर्चा आवश्यक)</option>
+                <option value="H1">Schedule H1 (पर्चा आवश्यक)</option>
+                <option value="Supplement">Supplement</option>
+                <option value="Device">Medical Device</option>
+                <option value="Hygiene">Hygiene</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pMrp">बाज़ार MRP (₹)</label>
+              <input type="number" step="0.01" min="0" id="pMrp" class="form-control" placeholder="50.00" required />
+            </div>
+            <div class="form-group">
+              <label for="pPrice">जनऔषधि कीमत (₹) *</label>
+              <input type="number" step="0.01" min="0" id="pPrice" class="form-control" placeholder="12.00" required />
+            </div>
+            <div class="form-group">
+              <label for="pMfr">निर्माता (Manufacturer)</label>
+              <input type="text" id="pMfr" class="form-control" value="PMBI Generic" />
+            </div>
+            <div class="form-group">
+              <label for="pStorage">स्टोरेज निर्देश</label>
+              <input type="text" id="pStorage" class="form-control" value="Store below 30°C in a dry place" />
+            </div>
+            <div class="form-group form-full">
+              <label for="pDesc">विवरण (Short Description)</label>
+              <input type="text" id="pDesc" class="form-control" placeholder="किस काम आती है..." />
+            </div>
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="pRx" /> पर्चा आवश्यक है (Prescription Required)
+              </label>
+            </div>
+            <div class="form-group">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="pStock" checked /> स्टॉक में उपलब्ध है (In Stock)
+              </label>
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top:8px;">
+            <button type="submit" class="btn btn--primary" id="saveProdBtn">+ लिस्ट में जोड़ें</button>
+            <button type="button" class="btn btn--secondary" id="resetProdBtn">फॉर्म साफ़ करें</button>
+          </div>
+        </form>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;" />
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:1.05rem;">मौजूदा प्रोडक्ट्स (<span id="adminProdCount">0</span>)</h3>
+          <button type="button" class="btn btn--secondary btn--sm" id="dlProductsBtn">⬇ products.json डाउनलोड करें</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>कोड</th>
+                <th>नाम / सॉल्ट</th>
+                <th>श्रेणी</th>
+                <th>कीमत / MRP</th>
+                <th>स्टॉक</th>
+                <th>एक्शन</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: STORE & DI COMPLIANCE CONFIG -->
+      <section id="tab-config" class="admin-panel" hidden>
+        <h2 style="margin:0 0 6px;font-size:1.15rem;font-weight:800;">केंद्र विवरण, संपर्क, Gmail और DI लाइसेंस नंबर</h2>
+        <p style="margin:0 0 18px;font-size:0.86rem;color:var(--ink-muted);">यह सभी जानकारी मुख्य वेबसाइट के "लाइसेंस व DI विवरण" और "संपर्क करें" सेक्शन में तुरंत दिखती है।</p>
+
+        <form id="configForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cKendraCode">PMBJK केंद्र कोड (Kendra Code)</label>
+              <input type="text" id="cKendraCode" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cProprietor">प्रोपराइटर / लाइसेंसधारी का नाम</label>
+              <input type="text" id="cProprietor" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cPhone">मुख्य मोबाइल नंबर (Call)</label>
+              <input type="text" id="cPhone" class="form-control" placeholder="+91-98XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="cWhatsapp">WhatsApp नंबर (91 के साथ, बिना +)</label>
+              <input type="text" id="cWhatsapp" class="form-control" placeholder="9198XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">ऑफिशियल Gmail ID</label>
+              <input type="email" id="cEmail" class="form-control" placeholder="yourstore@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="cEmergency">इमरजेंसी फोन नंबर</label>
+              <input type="text" id="cEmergency" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cDl20">रिटेल ड्रग लाइसेंस — फॉर्म 20</label>
+              <input type="text" id="cDl20" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cDl21">रिटेल ड्रग लाइसेंस — फॉर्म 21</label>
+              <input type="text" id="cDl21" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cDlWholesale">होलसेल ड्रग लाइसेंस (वैकल्पिक)</label>
+              <input type="text" id="cDlWholesale" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cDlAuthority">जारीकर्ता प्राधिकरण (Licensing Authority)</label>
+              <input type="text" id="cDlAuthority" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cDlIssue">लाइसेंस जारी दिनांक (Issue Date)</label>
+              <input type="text" id="cDlIssue" class="form-control" placeholder="DD-MM-YYYY" />
+            </div>
+            <div class="form-group">
+              <label for="cDlValid">लाइसेंस वैधता (Valid Upto)</label>
+              <input type="text" id="cDlValid" class="form-control" placeholder="DD-MM-YYYY" />
+            </div>
+            <div class="form-group">
+              <label for="cPharmName">पंजीकृत फार्मासिस्ट का नाम</label>
+              <input type="text" id="cPharmName" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cPharmQual">फार्मासिस्ट योग्यता (D.Pharm / B.Pharm)</label>
+              <input type="text" id="cPharmQual" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cPharmReg">फार्मासिस्ट रजिस्ट्रेशन नंबर</label>
+              <input type="text" id="cPharmReg" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cPharmValid">फार्मासिस्ट रजिस्ट्रेशन वैधता</label>
+              <input type="text" id="cPharmValid" class="form-control" placeholder="DD-MM-YYYY" />
+            </div>
+            <div class="form-group">
+              <label for="cGstin">GSTIN नंबर</label>
+              <input type="text" id="cGstin" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cFssai">FSSAI लाइसेंस (वैकल्पिक)</label>
+              <input type="text" id="cFssai" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cUdyam">उद्यम (Udyam) रजिस्ट्रेशन नंबर</label>
+              <input type="text" id="cUdyam" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cShopAct">शॉप एक्ट नंबर (वैकल्पिक)</label>
+              <input type="text" id="cShopAct" class="form-control" />
+            </div>
+            <div class="form-group form-full">
+              <label for="cDiOffice">एरिया DI कार्यालय का नाम / संपर्क (वैकल्पिक)</label>
+              <input type="text" id="cDiOffice" class="form-control" />
+            </div>
+            <div class="form-group form-full">
+              <label for="cColdChain">कोल्ड चेन / फ्रिज सुविधा</label>
+              <input type="text" id="cColdChain" class="form-control" />
+            </div>
+            <div class="form-group form-full">
+              <label for="cAddressEn">पूरा पता (English)</label>
+              <input type="text" id="cAddressEn" class="form-control" />
+            </div>
+            <div class="form-group form-full">
+              <label for="cAddressHi">पूरा पता (हिंदी)</label>
+              <input type="text" id="cAddressHi" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cTimingsEn">दुकान का समय (English)</label>
+              <input type="text" id="cTimingsEn" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="cTimingsHi">दुकान का समय (हिंदी)</label>
+              <input type="text" id="cTimingsHi" class="form-control" />
+            </div>
+            <div class="form-group form-full">
+              <label for="cMapsUrl">Google Maps लिंक</label>
+              <input type="url" id="cMapsUrl" class="form-control" />
+            </div>
+            <div class="form-group form-full">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="cConfigured" /> ✅ मैंने असली विवरण भर दिए हैं (ऊपर से डेमो चेतावनी हटाएँ)
+              </label>
+            </div>
+          </div>
+
+          <div style="margin:18px 0;">
+            <h3 style="margin:0 0 8px;font-size:1rem;">अपलोड किए गए दस्तावेज़ (docs/ फोल्डर में PDF अपलोड करने के बाद टिक करें)</h3>
+            <div id="docToggles" class="form-grid"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">सेव करें (Local / Publish)</button>
+            <button type="button" class="btn btn--secondary" id="dlConfigBtn">⬇ config.json डाउनलोड करें</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: BULK CSV IMPORT / EXPORT -->
+      <section id="tab-import" class="admin-panel" hidden>
+        <h2 style="margin:0 0 8px;font-size:1.15rem;font-weight:800;">CSV (Excel) से सैकड़ों दवाइयाँ एक साथ जोड़ें</h2>
+        <p style="margin:0 0 16px;font-size:0.9rem;color:var(--ink-muted);">Excel या Google Sheets में अपनी दवाई की लिस्ट बनाकर CSV के रूप में सेव करें और यहाँ अपलोड करें। यह अपने आप <code>products.json</code> में मर्ज हो जाएगी।</p>
+
+        <div class="form-group">
+          <label for="csvFileInput">CSV फ़ाइल चुनें (columns: <code>drugCode,name,nameHi,composition,category,packSize,mrp,price,prescriptionRequired,schedule,inStock</code>)</label>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" class="form-control" />
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--secondary" id="dlCsvTemplateBtn">⬇ सैंपल CSV टेम्पलेट डाउनलोड करें</button>
+          <button type="button" class="btn btn--secondary" id="dlProductsBtn2">⬇ products.json डाउनलोड करें</button>
+          <button type="button" class="btn btn--secondary" id="dlConfigBtn2">⬇ config.json डाउनलोड करें</button>
+        </div>
+
+        <div class="policy-note" style="margin-top:20px;">
+          <strong>GitHub से 100% ऑटोमेशन (बिना Admin टोकन के भी!)</strong>
+          आप सीधे अपने मोबाइल से GitHub पर <code>data/products.csv</code> अपडेट कर सकते हैं या <strong>GitHub → Issues → New Issue → "Add New Product"</strong> फॉर्म भर सकते हैं — GitHub Actions अपने आप दवाई को वेबसाइट पर लाइव कर देगा!
+        </div>
+      </section>
+
+      <!-- TAB 4: GITHUB AUTO-SYNC -->
+      <section id="tab-sync" class="admin-panel" hidden>
+        <h2 style="margin:0 0 8px;font-size:1.15rem;font-weight:800;">GitHub से सीधा ऑटो-पब्लिश कनेक्शन (100% मुफ़्त)</h2>
+        <p style="margin:0 0 16px;font-size:0.9rem;color:var(--ink-muted);">अपना Fine-Grained GitHub Personal Access Token डालें (केवल इसी रिपॉजिटरी के लिए <code>Contents: Read and write</code> अनुमति के साथ)। आपका टोकन <strong>केवल आपके ब्राउज़र में</strong> सुरक्षित रहता है और कहीं और नहीं भेजा जाता।</p>
+
+        <form id="ghForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ghOwner">GitHub Username</label>
+              <input type="text" id="ghOwner" class="form-control" value="realpradex-creator" required />
+            </div>
+            <div class="form-group">
+              <label for="ghRepo">Repository Name</label>
+              <input type="text" id="ghRepo" class="form-control" value="JanAushdhiDongra-" required />
+            </div>
+            <div class="form-group">
+              <label for="ghBranch">Branch</label>
+              <input type="text" id="ghBranch" class="form-control" value="main" required />
+            </div>
+            <div class="form-group">
+              <label for="ghToken">GitHub Fine-Grained Token (PAT)</label>
+              <input type="password" id="ghToken" class="form-control" placeholder="github_pat_..." />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary">टोकन सेव करें और जाँचें</button>
+            <button type="button" class="btn btn--secondary" id="clearTokenBtn">टोकन हटाएँ (Logout)</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
