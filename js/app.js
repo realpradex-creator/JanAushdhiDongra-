@@ -367,6 +367,31 @@
     });
   }
 
+  function buildComparisonHtml(p, isHi) {
+    const mrp = Number(p.mrp) || 0;
+    const price = Number(p.price) || 0;
+    const saveRs = mrp > price ? Math.round(mrp - price) : 0;
+    const savePct = calcSavingsPct(mrp, price);
+    if (!mrp || mrp <= price) return '';
+    const brandNote = p.compareBrand
+      ? `<span class="compare-brand">${isHi ? 'समान उत्पाद तुलना' : 'Equivalent'}: ${esc(p.compareBrand)}</span>`
+      : '';
+    return `
+      <div class="compare-box">
+        <div class="compare-row compare-row--outside">
+          <span>${isHi ? 'बाहर (Branded)' : 'Outside (Branded)'}</span>
+          <strong>₹${mrp.toFixed(mrp % 1 === 0 ? 0 : 2)}</strong>
+        </div>
+        <div class="compare-row compare-row--kendra">
+          <span>${isHi ? 'जनऔषधि (Same Formula)' : 'Jan Aushadhi (Same)'}</span>
+          <strong>₹${price.toFixed(price % 1 === 0 ? 0 : 2)}</strong>
+        </div>
+        ${brandNote}
+        ${saveRs > 0 ? `<span class="compare-save">${isHi ? `बचत ₹${saveRs} (${savePct}% OFF)` : `Save ₹${saveRs} (${savePct}% OFF)`}</span>` : ''}
+      </div>
+    `;
+  }
+
   function renderProducts() {
     const list = getFilteredProducts();
     const isHi = state.lang === 'hi';
@@ -380,7 +405,6 @@
 
     grid.innerHTML = list
       .map((p) => {
-        const savePct = calcSavingsPct(p.mrp, p.price);
         const title = isHi && p.nameHi ? p.nameHi : p.name;
         const rxBadge = p.prescriptionRequired
           ? `<span class="badge badge--rx">Rx • ${esc(p.schedule || 'H')}</span>`
@@ -401,14 +425,8 @@
             <h3 class="product-card__name" data-open-id="${esc(p.id)}">${esc(title)}</h3>
             <p class="product-card__salt">${esc(p.composition || p.name)}</p>
             <div class="product-card__pack">${esc(p.category)} • ${esc(p.packSize)}</div>
-            <div class="product-card__pricing">
-              <div>
-                <span class="price-now">₹${Number(p.price || 0).toFixed(2)}</span>
-                ${Number(p.mrp) > Number(p.price) ? `<span class="price-mrp">₹${Number(p.mrp).toFixed(2)}</span>` : ''}
-              </div>
-              ${savePct > 0 ? `<span class="badge badge--save">${esc(t('saveLabel'))} ${savePct}%</span>` : ''}
-            </div>
-            <div class="product-card__actions">
+            ${buildComparisonHtml(p, isHi)}
+            <div class="product-card__actions" style="margin-top:auto;">
               <a class="btn btn--whatsapp btn--sm" href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener">${esc(t('inquireBtn'))}</a>
               <button type="button" class="btn btn--secondary btn--sm" data-open-id="${esc(p.id)}">${esc(t('detailsBtn'))}</button>
             </div>
@@ -433,8 +451,8 @@
       : `Hello! I would like to inquire about:\n${p.name} (${p.drugCode})\nPack: ${p.packSize}`;
 
     document.getElementById('modalBody').innerHTML = `
-      <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;aspect-ratio:16/9;">
-        <img src="${esc(getProductImage(p))}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover;" />
+      <div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-bottom:14px;aspect-ratio:4/3;background:var(--surface-tint);">
+        <img src="${esc(getProductImage(p))}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:contain;" />
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <span class="badge badge--code">${esc(p.drugCode || 'PMBI')}</span>
@@ -443,12 +461,13 @@
       </div>
       <h2 id="modalTitle" style="margin:0 0 4px;font-size:1.25rem;font-weight:800;">${esc(isHi && p.nameHi ? p.nameHi : p.name)}</h2>
       <p style="margin:0 0 10px;color:var(--ink-muted);font-size:0.88rem;">${esc(p.name)} — ${esc(p.composition)}</p>
-      <p style="margin:0 0 14px;font-size:0.92rem;">${esc(p.description || '')}</p>
+      <p style="margin:0 0 12px;font-size:0.92rem;">${esc(p.description || '')}</p>
+      ${buildComparisonHtml(p, isHi)}
       <div class="modal__meta-grid">
-        <div class="modal__meta-box"><span>${isHi ? 'जनऔषधि कीमत (अनुमानित)' : 'Kendra Price (Est.)'}</span><strong>₹${Number(p.price).toFixed(2)}</strong></div>
-        <div class="modal__meta-box"><span>${isHi ? 'बाज़ार MRP' : 'Market MRP'}</span><strong>₹${Number(p.mrp).toFixed(2)}</strong></div>
         <div class="modal__meta-box"><span>${isHi ? 'पैक साइज' : 'Pack Size'}</span><strong>${esc(p.packSize)}</strong></div>
         <div class="modal__meta-box"><span>${isHi ? 'उपलब्धता' : 'Stock Status'}</span><strong>${esc(p.inStock ? t('inStock') : t('outOfStock'))}</strong></div>
+        <div class="modal__meta-box"><span>${isHi ? 'निर्माता' : 'Manufacturer'}</span><strong>${esc(p.manufacturer || 'PMBI Generic')}</strong></div>
+        <div class="modal__meta-box"><span>${isHi ? 'स्टोरेज' : 'Storage'}</span><strong>${esc(p.storage || 'Cool dry place')}</strong></div>
       </div>
       <a href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">${esc(t('inquireBtn'))}</a>
     `;

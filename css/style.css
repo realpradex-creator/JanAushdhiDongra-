@@ -687,7 +687,7 @@ button, input, select, textarea {
 
 .product-card__img-wrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--surface-subtle);
@@ -781,6 +781,65 @@ button, input, select, textarea {
   font-size: 0.78rem;
   color: var(--ink-light);
   font-weight: 600;
+}
+
+.compare-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.compare-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compare-row--outside {
+  color: var(--ink-muted);
+}
+
+.compare-row--outside strong {
+  text-decoration: line-through;
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+.compare-row--kendra {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.compare-row--kendra strong {
+  color: var(--primary);
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.compare-brand {
+  font-size: 0.72rem;
+  color: var(--ink-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compare-save {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #15803D;
+  background: var(--accent-green-bg);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+  margin-top: 2px;
 }
 
 .product-card__pricing {

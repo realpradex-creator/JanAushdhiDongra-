@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Minolup Minoxidil Topical Solution USP 5% 60ml">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7EB"/>
+      <stop offset="100%" stop-color="#EDE2C0"/>
+    </linearGradient>
+    <linearGradient id="goldTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4BD52"/>
+      <stop offset="100%" stop-color="#B0932F"/>
+    </linearGradient>
+    <linearGradient id="darkBottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4B2B15"/>
+      <stop offset="100%" stop-color="#221208"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#221208" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <!-- Tall Gold & Brown Box -->
+  <g filter="url(#sh)">
+    <rect x="206" y="48" width="228" height="384" rx="10" fill="url(#darkBottom)"/>
+    <path d="M206 58 a10 10 0 0 1 10 -10 h208 a10 10 0 0 1 10 10 v148 Q315 162 206 232 z" fill="url(#goldTop)"/>
+    <path d="M206 244 Q320 176 434 218" stroke="#E5D185" stroke-width="4" fill="none" opacity="0.8"/>
+  </g>
+  <!-- Title -->
+  <text x="228" y="96" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Minoxidil Topical</text>
+  <text x="228" y="122" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Solution USP 5%</text>
+  <text x="228" y="158" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="25" font-weight="800" fill="#1A120A" letter-spacing="1">MINOLUP</text>
+  <!-- 5% badge -->
+  <circle cx="256" cy="296" r="24" fill="none" stroke="#F5C76A" stroke-width="2.5"/>
+  <text x="256" y="302" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="800" fill="#F5C76A">5%</text>
+  <!-- Hair follicle graphic -->
+  <path d="M366 368 Q352 330 370 296 Q388 262 368 232" stroke="#FDE68A" stroke-width="3.5" fill="none"/>
+  <ellipse cx="366" cy="368" rx="18" ry="26" fill="#0D0704" stroke="#F5C76A" stroke-width="2"/>
+  <text x="228" y="350" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">HAIR REGROWTH</text>
+  <text x="228" y="368" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">FORMULA</text>
+  <text x="228" y="394" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#FDE68A">60 ml</text>
+  <text x="412" y="408" text-anchor="end" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#E5D185">LUPIN</text>
+</svg>
