@@ -161,6 +161,8 @@
         const upiBox = document.getElementById('upiInfoBox');
         const qrPath = String(eco.merchantQrImage || '').trim();
         const safeQr = /^(assets\/|https:\/\/)/.test(qrPath) ? qrPath : '';
+        const payLinkRaw = String(eco.merchantPaymentLink || '').trim();
+        const safePayLink = /^https:\/\/[^\s]+$/i.test(payLinkRaw) ? payLinkRaw : '';
         if (eco.merchantUpiId) {
           const upiId = String(eco.merchantUpiId).trim();
           const upiName = String(eco.merchantUpiName || 'Pradhan Mantri Jan Aushadhi Kendra Dongra Ahir').trim();
@@ -185,7 +187,7 @@
               ` : ''}
               <div class="upi-pay-body">
                 <span class="upi-status-pill ${isVerified ? 'upi-status-pill--verified' : ''}">
-                  ${isVerified ? '✅ सत्यापित Merchant UPI' : '🟡 स्टोर UPI QR • मैनुअल सत्यापन'}
+                  ${isVerified ? '✅ सत्यापित Merchant UPI' : '🟡 स्टोर UPI QR / लिंक • मैनुअल सत्यापन'}
                 </span>
                 <p class="upi-payee-name">${JAStore.esc(upiName)}</p>
                 <div class="upi-id-row">
@@ -195,10 +197,11 @@
                 ${ev.total > 0 ? `<div class="upi-amount-chip">देय अनुमानित राशि: ${JAStore.fmtRs(ev.total)}${ev.deliveryFeeKnown ? '' : ' + डिलीवरी शुल्क'}</div>` : ''}
                 <div class="upi-actions">
                   <a href="${JAStore.esc(upiHref)}" class="btn btn--primary btn--sm">📱 UPI ऐप से भुगतान करें</a>
+                  ${safePayLink ? `<a href="${JAStore.esc(safePayLink)}" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">🔗 ToroPay लिंक से भुगतान करें</a>` : ''}
                   ${safeQr ? `<a href="${JAStore.esc(safeQr)}" download="PMBJK-23694-UPI-QR.png" class="btn btn--secondary btn--sm">⬇ QR सेव करें</a>` : ''}
                 </div>
                 <p class="upi-hint">
-                  भुगतान से पहले स्टोर (<a href="tel:+917703935931">+91-7703935931</a>) से दवाइयों की उपलब्धता व डिलीवरी शुल्क कन्फर्म कर लें। भुगतान के बाद <strong>12-अंकों का UTR / Reference No.</strong> अपने पास रखें।
+                  भुगतान से पहले स्टोर (<a href="tel:+917703935931">+91-7703935931</a>) से दवाइयों की उपलब्धता व डिलीवरी शुल्क कन्फर्म कर लें। ToroPay पर "I have paid" या स्क्रीनशॉट केवल सूचना है — भुगतान के बाद <strong>12-अंकों का UTR / Reference No.</strong> अपने पास रखें।
                 </p>
               </div>
             </div>`;
