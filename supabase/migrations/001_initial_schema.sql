@@ -83,7 +83,7 @@ create table if not exists public.store_settings (
   shop_lat               double precision check (shop_lat between -90 and 90),
   shop_lng               double precision check (shop_lng between -180 and 180),
   max_delivery_km        numeric(5,2) not null default 5.00 check (max_delivery_km > 0 and max_delivery_km <= 5.00),
-  min_order_subtotal     numeric(10,2) not null default 500.00 check (min_order_subtotal >= 500.00),
+  min_order_subtotal     numeric(10,2) not null default 0.00 check (min_order_subtotal >= 0.00),
   cod_enabled            boolean not null default false check (cod_enabled = false),
   delivery_mode          text not null default 'fixed' check (delivery_mode in ('fixed', 'distance')),
   delivery_fixed_fee     numeric(10,2) not null default 30.00 check (delivery_fixed_fee >= 0),
@@ -216,7 +216,7 @@ create table if not exists public.orders (
   address_id              uuid references public.addresses(id) on delete set null,
   shipping_address_snap   jsonb not null,
   status                  public.order_status not null default 'pending_payment',
-  subtotal                numeric(10,2) not null check (subtotal >= 500.00),
+  subtotal                numeric(10,2) not null check (subtotal > 0.00),
   delivery_fee            numeric(10,2) not null check (delivery_fee >= 0),
   total_amount            numeric(10,2) not null check (total_amount = subtotal + delivery_fee),
   distance_km             numeric(6,3) not null check (distance_km >= 0 and distance_km <= 5.000),
@@ -253,7 +253,7 @@ create table if not exists public.payments (
   order_id         uuid not null references public.orders(id) on delete restrict,
   method           text not null check (method in ('merchant_upi_manual', 'approved_gateway')),
   status           public.payment_status not null default 'pending',
-  expected_amount  numeric(10,2) not null check (expected_amount >= 500.00),
+  expected_amount  numeric(10,2) not null check (expected_amount > 0.00),
   -- Customer-entered UTR/reference is ONLY a hint for admin bank statement lookup
   upi_utr_ref      text,
   -- Screenshot URL (if ever attached) is NEVER accepted as proof of payment
@@ -409,7 +409,7 @@ create policy "Customer own addresses" on public.addresses for all
   using (customer_id in (select id from public.customers where auth_user_id = auth.uid()) or public.is_admin_verified())
   with check (customer_id in (select id from public.customers where auth_user_id = auth.uid()) or public.is_admin_verified());
 
--- Orders: created strictly by server-side Edge Function (service role) to enforce prices, 5km, ₹500 min
+-- Orders: created strictly by server-side Edge Function (service role) to enforce prices, ~5km limit & delivery fee
 create policy "Customer read own orders" on public.orders for select
   using (customer_id in (select id from public.customers where auth_user_id = auth.uid()) or public.is_admin_verified());
 create policy "Admin update orders" on public.orders for update

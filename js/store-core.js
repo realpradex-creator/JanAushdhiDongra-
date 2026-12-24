@@ -1,6 +1,6 @@
 /* ==========================================================================
    Jan Aushadhi Kendra Dongra Ahir — Shared E-Commerce Core
-   Cart state, ₹500 minimum, 5 km Haversine radius, delivery fee calculator,
+   Cart state, configurable min order (default: none), ~5 km Haversine radius, delivery fee calculator,
    11-state order flow labels, and safe Supabase integration helper.
    Works both in Browser (window.JAStore) and Node.js (module.exports) for tests.
    ========================================================================== */
@@ -16,7 +16,7 @@
 
   const DEFAULT_ECO = {
     onlineOrdersEnabled: false,
-    minOrderSubtotal: 500,
+    minOrderSubtotal: 0,
     maxDeliveryKm: 5,
     codEnabled: false,
     deliveryMode: 'fixed',
@@ -132,10 +132,11 @@
       });
     }
 
-    const minSubtotal = Number(eco.minOrderSubtotal) || 500;
+    const rawMin = eco.minOrderSubtotal == null ? 0 : Number(eco.minOrderSubtotal);
+    const minSubtotal = Number.isFinite(rawMin) && rawMin > 0 ? rawMin : 0;
     const maxKm = Number(eco.maxDeliveryKm) || 5;
-    const meetsMinimum = subtotal >= minSubtotal;
-    const remainingForMin = Math.max(0, Math.round((minSubtotal - subtotal) * 100) / 100);
+    const meetsMinimum = minSubtotal <= 0 ? subtotal > 0 : subtotal >= minSubtotal;
+    const remainingForMin = minSubtotal <= 0 ? 0 : Math.max(0, Math.round((minSubtotal - subtotal) * 100) / 100);
     const hasOutOfStock = lines.some((l) => !l.inStock);
 
     let areaStatus = 'location_required';

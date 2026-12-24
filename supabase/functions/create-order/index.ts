@@ -4,7 +4,7 @@
 //   1. Checks store_settings.online_orders_enabled & verified coordinates
 //   2. Loads authoritative medicine prices, stock, Rx & restricted flags from DB
 //   3. Blocks Schedule X / restricted products
-//   4. Enforces ₹500 minimum eligible subtotal (before delivery charge)
+//   4. Enforces configurable minimum subtotal (0 = no minimum; delivery added)
 //   5. Enforces 5 km Haversine radius from verified shop GPS pin
 //   6. Calculates fixed or distance-based delivery charge server-side
 //   7. Deduplicates via client_request_id idempotency key
@@ -168,10 +168,11 @@ Deno.serve(async (req) => {
       });
     }
 
-    // 5. Enforce ₹500 minimum subtotal before delivery fee
-    if (subtotal < Number(settings.min_order_subtotal)) {
+    // 5. Enforce configurable minimum subtotal before delivery fee (0 = no minimum order)
+    const minOrderSubtotal = Number(settings.min_order_subtotal || 0);
+    if (minOrderSubtotal > 0 && subtotal < minOrderSubtotal) {
       return json({
-        error: `Minimum order value is ₹${settings.min_order_subtotal} (before delivery charge). Current subtotal: ₹${subtotal.toFixed(2)}.`,
+        error: `Minimum order value is ₹${minOrderSubtotal} (before delivery charge). Current subtotal: ₹${subtotal.toFixed(2)}.`,
       }, 422);
     }
 

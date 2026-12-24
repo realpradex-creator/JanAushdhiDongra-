@@ -24,7 +24,7 @@ Run these 3 files **in exact order**:
 Inside Supabase **Table Editor → `store_settings`** (row `id = 1`):
 - Set exact `shop_lat` and `shop_lng` from your physical store pin on Google Maps (Shop No. 62, Near Dongra Chowk, Dongra Ahir).
 - Set `delivery_mode`: `'fixed'` (uses `delivery_fixed_fee`) or `'distance'` (uses `delivery_base_km`, `delivery_base_fee`, `delivery_per_km_fee`, `delivery_max_fee`).
-- Confirm `min_order_subtotal = 500.00`, `max_delivery_km = 5.00`, `cod_enabled = false`.
+- Confirm `min_order_subtotal = 0.00` (no minimum order; extra delivery charge added), `max_delivery_km = 5.00`, `cod_enabled = false`.
 - Enter **ONLY your verified business/merchant UPI ID** in `merchant_upi_id` and `merchant_upi_name`, then mark `merchant_upi_verified = true`. Do **not** hardcode a personal UPI ID or upload a fake QR.
 
 ## 4. Deploy Server-Side Edge Functions
@@ -69,4 +69,4 @@ Run locally anytime (requires Node.js):
 ```bash
 node tests/store-core.test.js
 ```
-Tests verify Haversine 5 km boundary, ₹500 minimum subtotal, fixed & distance-based delivery fees, Schedule X/restricted block, Rx flagging, non-medicine 3-day returnability, and zero COD enforcement.
+Tests verify Haversine 5 km boundary, no-minimum-order default (and configurable minimum subtotal), fixed & distance-based delivery fees, Schedule X/restricted block, Rx flagging, non-medicine 3-day returnability, and zero COD enforcement.

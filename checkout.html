@@ -133,7 +133,7 @@
   </main>
 
   <script src="js/supabase-config.js?v=5"></script>
-  <script src="js/store-core.js?v=5"></script>
+  <script src="js/store-core.js?v=6"></script>
   <script>
     (async () => {
       const { config, productsById } = await JAStore.loadStoreData();
@@ -244,7 +244,7 @@
         const statusEl = document.getElementById('checkoutStatus');
         if (!sb.configured || !eco.onlineOrdersEnabled) {
           statusEl.innerHTML = '<div class="ecom-notice"><strong>ऑनलाइन ऑर्डरिंग अभी लाइव नहीं है (सुरक्षा गेट सक्रिय):</strong> कृपया पहले <code>docs/ECOMMERCE_SETUP.md</code> के अनुसार Supabase, शॉप GPS पिन, मर्चेंट UPI और हरियाणा ड्रग लाइसेंस अनुमतियाँ सत्यापित करें। तब तक ग्राहक कार्ट से उपलब्धता पूछने हेतु <a href="tel:+917703935931"><strong>+91-7703935931</strong></a> पर कॉल या WhatsApp कर सकते हैं।</div>';
-        } else if (!ev.meetsMinimum) {
+        } else if (ev.minSubtotal > 0 && !ev.meetsMinimum) {
           statusEl.innerHTML = `<div class="ecom-notice ecom-notice--err">न्यूनतम ऑर्डर ₹${ev.minSubtotal} होना चाहिए। कृपया ${JAStore.fmtRs(ev.remainingForMin)} और जोड़ें।</div>`;
         } else if (ev.areaStatus === 'out_of_area') {
           statusEl.innerHTML = `<div class="ecom-notice ecom-notice--err">आपका पता दुकान से ${distanceKm.toFixed(2)} किमी दूर है (सीमा: 5 किमी)। ऑर्डर स्वीकार नहीं किया जा सकता।</div>`;

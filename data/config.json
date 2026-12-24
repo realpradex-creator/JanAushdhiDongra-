@@ -104,7 +104,7 @@
   },
   "ecommerce": {
     "onlineOrdersEnabled": false,
-    "minOrderSubtotal": 500,
+    "minOrderSubtotal": 0,
     "maxDeliveryKm": 5,
     "codEnabled": false,
     "deliveryMode": "fixed",

@@ -37,7 +37,7 @@
         <div>
           <span class="section-header__kicker">Prepaid Local Ordering • 5 km Radius</span>
           <h1 class="section-header__title">आपका कार्ट (Shopping Cart)</h1>
-          <p class="section-header__desc">न्यूनतम ऑर्डर <strong>₹500</strong> (डिलीवरी चार्ज से पहले) • केवल <strong>5 किमी</strong> क्षेत्र • केवल <strong>Prepaid (No COD)</strong> • उपलब्धता स्टोर द्वारा पुष्टि उपरांत।</p>
+          <p class="section-header__desc"><strong>कोई न्यूनतम ऑर्डर नहीं</strong> (डिलीवरी चार्ज अतिरिक्त) • लगभग <strong>5 किमी</strong> क्षेत्र • केवल <strong>Prepaid (No COD)</strong> • उपलब्धता स्टोर द्वारा पुष्टि उपरांत।</p>
         </div>
       </div>
 
@@ -70,7 +70,7 @@
   </footer>
 
   <script src="js/supabase-config.js?v=5"></script>
-  <script src="js/store-core.js?v=5"></script>
+  <script src="js/store-core.js?v=6"></script>
   <script>
     (async () => {
       const { config, productsById } = await JAStore.loadStoreData();
@@ -140,13 +140,21 @@
           }));
         }
 
-        const pct = Math.min(100, Math.round((ev.subtotal / ev.minSubtotal) * 100));
-        document.getElementById('minOrderBox').innerHTML = `
-          <div style="font-size:0.82rem;font-weight:700;color:${ev.meetsMinimum ? '#15803D' : '#B45309'};">
-            ${ev.meetsMinimum ? '✅ न्यूनतम ₹500 ऑर्डर पूरा हुआ!' : `न्यूनतम ₹500 के लिए ${JAStore.fmtRs(ev.remainingForMin)} और जोड़ें`}
-          </div>
-          <div class="min-order-bar"><div class="min-order-bar__fill" style="width:${pct}%;background:${ev.meetsMinimum ? '#16A34A' : '#D97706'};"></div></div>
-        `;
+        if (ev.minSubtotal > 0) {
+          const pct = Math.min(100, Math.round((ev.subtotal / ev.minSubtotal) * 100));
+          document.getElementById('minOrderBox').innerHTML = `
+            <div style="font-size:0.82rem;font-weight:700;color:${ev.meetsMinimum ? '#15803D' : '#B45309'};">
+              ${ev.meetsMinimum ? `✅ न्यूनतम ₹${ev.minSubtotal} ऑर्डर पूरा हुआ!` : `न्यूनतम ₹${ev.minSubtotal} के लिए ${JAStore.fmtRs(ev.remainingForMin)} और जोड़ें`}
+            </div>
+            <div class="min-order-bar"><div class="min-order-bar__fill" style="width:${pct}%;background:${ev.meetsMinimum ? '#16A34A' : '#D97706'};"></div></div>
+          `;
+        } else {
+          document.getElementById('minOrderBox').innerHTML = `
+            <div style="font-size:0.82rem;font-weight:700;color:#15803D;padding:8px 10px;border-radius:8px;background:#ECFDF5;border:1px solid #A7F3D0;">
+              ✅ कोई न्यूनतम ऑर्डर नहीं — किसी भी ऑर्डर के साथ डिलीवरी शुल्क जोड़कर लगभग 5 किमी क्षेत्र में चेकआउट करें।
+            </div>
+          `;
+        }
 
         document.getElementById('summaryRows').innerHTML = `
           <div class="summary-row"><span>पात्र आइटम कुल (${ev.itemCount})</span><strong>${JAStore.fmtRs(ev.subtotal)}</strong></div>

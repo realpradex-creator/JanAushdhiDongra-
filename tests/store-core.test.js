@@ -73,6 +73,18 @@ test('Exactly ₹500 subtotal passes minimum order check', () => {
   assert.strictEqual(ev.codAllowed, false);
 });
 
+test('No minimum order (minOrderSubtotal: 0) allows small order with delivery fee added', () => {
+  const noMinCfg = { ...ecoTest, minOrderSubtotal: 0, deliveryMode: 'fixed', deliveryFixedFee: 30 };
+  const ev = JAStore.evaluateCart([{ id: 'p1', qty: 1 }], products, noMinCfg, 1.5);
+  assert.strictEqual(ev.minSubtotal, 0);
+  assert.strictEqual(ev.subtotal, 250);
+  assert.strictEqual(ev.deliveryFee, 30);
+  assert.strictEqual(ev.total, 280);
+  assert.strictEqual(ev.meetsMinimum, true);
+  assert.strictEqual(ev.remainingForMin, 0);
+  assert.strictEqual(ev.canSubmitToBackend, true);
+});
+
 test('Distance-based delivery charge scales correctly above baseKm', () => {
   assert.strictEqual(JAStore.calculateDeliveryFee(1.8, ecoTest).fee, 20);
   assert.strictEqual(JAStore.calculateDeliveryFee(2.1, ecoTest).fee, 30);
