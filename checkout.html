@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
   <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
 </head>
 <body>
@@ -101,7 +101,7 @@
           <!-- Step 4: Payment & Consent -->
           <div class="ecom-card">
             <h2 id="paymentStepHeading" style="margin:0 0 10px;font-size:1.05rem;font-weight:800;">3. भुगतान तरीका (केवल Prepaid — No COD)</h2>
-            <div class="ecom-notice ecom-notice--info" id="upiInfoBox" style="margin-bottom:14px;"></div>
+            <div id="upiInfoBox" style="margin-bottom:14px;"></div>
             <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 12px;">
               <strong>सुरक्षा नियम:</strong> स्क्रीनशॉट या ब्राउज़र मैसेज को भुगतान का प्रमाण नहीं माना जाता। स्टोर केवल वास्तविक बैंक/मर्चेंट खाते में राशि की पुष्टि के बाद ही ऑर्डर कन्फर्म करेगा। कभी भी UPI PIN या कार्ड नंबर दर्ज न करें।
             </p>
@@ -159,10 +159,69 @@
         }
 
         const upiBox = document.getElementById('upiInfoBox');
+        const qrPath = String(eco.merchantQrImage || '').trim();
+        const safeQr = /^(assets\/|https:\/\/)/.test(qrPath) ? qrPath : '';
         if (eco.merchantUpiId) {
-          upiBox.innerHTML = `<strong>सत्यापित Merchant UPI:</strong> <code>${JAStore.esc(eco.merchantUpiId)}</code> (${JAStore.esc(eco.merchantUpiName || '')})<br>भुगतान के बाद अपना ऑर्डर नंबर संदर्भ रखें।`;
+          const upiId = String(eco.merchantUpiId).trim();
+          const upiName = String(eco.merchantUpiName || 'Pradhan Mantri Jan Aushadhi Kendra Dongra Ahir').trim();
+          const isVerified = eco.merchantUpiVerified === true;
+          const upiParams = new URLSearchParams({
+            pa: upiId,
+            pn: upiName,
+            cu: 'INR',
+            tn: 'PMBJK23694 Order Payment',
+          });
+          if (ev.total > 0 && ev.deliveryFeeKnown) {
+            upiParams.set('am', Number(ev.total).toFixed(2));
+          }
+          const upiHref = `upi://pay?${upiParams.toString()}`;
+          upiBox.innerHTML = `
+            <div class="upi-pay-card">
+              ${safeQr ? `
+                <div class="upi-qr-frame">
+                  <img src="${JAStore.esc(safeQr)}" alt="UPI QR Code — ${JAStore.esc(upiId)}" loading="eager" decoding="async" />
+                  <div class="upi-qr-caption">किसी भी UPI ऐप से स्कैन करें</div>
+                </div>
+              ` : ''}
+              <div class="upi-pay-body">
+                <span class="upi-status-pill ${isVerified ? 'upi-status-pill--verified' : ''}">
+                  ${isVerified ? '✅ सत्यापित Merchant UPI' : '🟡 स्टोर UPI QR • मैनुअल सत्यापन'}
+                </span>
+                <p class="upi-payee-name">${JAStore.esc(upiName)}</p>
+                <div class="upi-id-row">
+                  <code id="upiIdText">${JAStore.esc(upiId)}</code>
+                  <button type="button" class="btn btn--secondary btn--sm" id="copyUpiBtn">कॉपी करें</button>
+                </div>
+                ${ev.total > 0 ? `<div class="upi-amount-chip">देय अनुमानित राशि: ${JAStore.fmtRs(ev.total)}${ev.deliveryFeeKnown ? '' : ' + डिलीवरी शुल्क'}</div>` : ''}
+                <div class="upi-actions">
+                  <a href="${JAStore.esc(upiHref)}" class="btn btn--primary btn--sm">📱 UPI ऐप से भुगतान करें</a>
+                  ${safeQr ? `<a href="${JAStore.esc(safeQr)}" download="PMBJK-23694-UPI-QR.png" class="btn btn--secondary btn--sm">⬇ QR सेव करें</a>` : ''}
+                </div>
+                <p class="upi-hint">
+                  भुगतान से पहले स्टोर (<a href="tel:+917703935931">+91-7703935931</a>) से दवाइयों की उपलब्धता व डिलीवरी शुल्क कन्फर्म कर लें। भुगतान के बाद <strong>12-अंकों का UTR / Reference No.</strong> अपने पास रखें।
+                </p>
+              </div>
+            </div>`;
+          const copyBtn = document.getElementById('copyUpiBtn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(upiId);
+                copyBtn.textContent = 'कॉपी हो गया ✓';
+              } catch {
+                const ta = document.createElement('textarea');
+                ta.value = upiId;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                copyBtn.textContent = 'कॉपी हो गया ✓';
+              }
+              setTimeout(() => { copyBtn.textContent = 'कॉपी करें'; }, 2200);
+            });
+          }
         } else {
-          upiBox.innerHTML = '<strong>Merchant UPI अभी कॉन्फ़िगर नहीं है:</strong> सुरक्षा नियमों के तहत कोई निजी UPI ID या नकली QR हार्डकोड नहीं किया गया है। स्टोर मालिक के Admin सेटअप के बाद ही सत्यापित मर्चेंट UPI दिखेगा।';
+          upiBox.innerHTML = '<div class="ecom-notice ecom-notice--info"><strong>Merchant UPI अभी कॉन्फ़िगर नहीं है:</strong> सुरक्षा नियमों के तहत कोई निजी UPI ID या नकली QR हार्डकोड नहीं किया गया है। स्टोर मालिक के Admin सेटअप के बाद ही सत्यापित मर्चेंट UPI दिखेगा।</div>';
         }
 
         document.getElementById('coItemsList').innerHTML = ev.lines.length

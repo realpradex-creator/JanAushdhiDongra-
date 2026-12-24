@@ -2045,5 +2045,135 @@ button, input, select, textarea {
   }
 }
 
+/* ==========================================================================
+   Checkout UPI QR Payment Card
+   ========================================================================== */
+.upi-pay-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: center;
+  background: linear-gradient(135deg, #F4FBF8 0%, #EFF6FF 100%);
+  border: 1.5px solid #B7DDD3;
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
 
+.upi-qr-frame {
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
 
+.upi-qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+}
+
+.upi-qr-caption {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.upi-pay-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.upi-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: #FEF3C7;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.upi-status-pill--verified {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+
+.upi-payee-name {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.upi-id-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.upi-id-row code {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  word-break: break-all;
+}
+
+.upi-amount-chip {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #065F46;
+  background: #ECFDF5;
+  border: 1px solid #6EE7B7;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  align-self: flex-start;
+}
+
+.upi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.upi-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .upi-pay-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .upi-qr-frame {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+  .upi-status-pill,
+  .upi-amount-chip {
+    align-self: center;
+  }
+  .upi-id-row,
+  .upi-actions {
+    justify-content: center;
+  }
+}
