@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /orders.html
+Disallow: /supabase/
+
+Sitemap: https://realpradex-creator.github.io/JanAushdhiDongra-/sitemap.xml

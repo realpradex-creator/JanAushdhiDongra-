@@ -101,5 +101,27 @@
     "owner": "realpradex-creator",
     "repo": "JanAushdhiDongra-",
     "branch": "main"
+  },
+  "ecommerce": {
+    "onlineOrdersEnabled": false,
+    "minOrderSubtotal": 500,
+    "maxDeliveryKm": 5,
+    "codEnabled": false,
+    "deliveryMode": "fixed",
+    "deliveryFixedFee": 30,
+    "deliveryBaseKm": 2,
+    "deliveryBaseFee": 20,
+    "deliveryPerKmFee": 10,
+    "deliveryMaxFee": 80,
+    "shopLat": null,
+    "shopLng": null,
+    "merchantUpiId": "",
+    "merchantUpiName": "",
+    "supabaseUrl": "",
+    "supabaseAnonKey": "",
+    "nonMedicineReturnDays": 3,
+    "grievanceOfficerName": "Sarla Yadav (Proprietor)",
+    "grievanceEmail": "janaushadhidongra@gmail.com",
+    "grievancePhone": "+91-7703935931"
   }
 }

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>कार्ट (Cart) — जनऔषधि केंद्र डोंगरा अहीर (PMBJK23694)</title>
+  <link rel="canonical" href="https://realpradex-creator.github.io/JanAushdhiDongra-/cart.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark brand__mark--logo" aria-hidden="true">
+          <img src="assets/jan-aushadhi-logo.svg" alt="Jan Aushadhi Logo" class="brand__logo-img" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">जनऔषधि केंद्र डोंगरा अहीर</span>
+          <span class="brand__subtitle">PMBJK23694 • Cart</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="orders.html" class="btn btn--secondary btn--sm">ऑर्डर ट्रैक</a>
+        <a href="index.html#products" class="btn btn--primary btn--sm">← दवाइयाँ जोड़ें</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-header__kicker">Prepaid Local Ordering • 5 km Radius</span>
+          <h1 class="section-header__title">आपका कार्ट (Shopping Cart)</h1>
+          <p class="section-header__desc">न्यूनतम ऑर्डर <strong>₹500</strong> (डिलीवरी चार्ज से पहले) • केवल <strong>5 किमी</strong> क्षेत्र • केवल <strong>Prepaid (No COD)</strong> • उपलब्धता स्टोर द्वारा पुष्टि उपरांत।</p>
+        </div>
+      </div>
+
+      <div id="cartAlerts"></div>
+
+      <div class="ecom-grid">
+        <div class="ecom-card" id="cartItemsWrap">Loading cart...</div>
+
+        <aside class="ecom-card">
+          <h2 style="margin:0 0 12px;font-size:1.1rem;font-weight:800;">ऑर्डर सारांश (Order Summary)</h2>
+          <div id="minOrderBox"></div>
+          <div id="summaryRows"></div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+            <a href="checkout.html" class="btn btn--primary btn--block" id="proceedCheckoutBtn">चेकआउट पर जाएँ →</a>
+            <button type="button" class="btn btn--secondary btn--block" id="clearCartBtn">कार्ट खाली करें</button>
+          </div>
+          <p style="margin:14px 0 0;font-size:0.78rem;color:var(--ink-muted);">
+            नोट: अंतिम डिलीवरी शुल्क आपके सटीक डिलीवरी स्थान की दूरी के आधार पर चेकआउट पर भुगतान से पहले दिखेगा। Cash on Delivery (COD) उपलब्ध नहीं है।
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>© 2026 Pradhan Mantri Bhartiya Jan Aushadhi Kendra, Dongra Ahir (PMBJK23694)</span>
+      <a href="index.html" style="color:#D7E5E1;font-weight:700;">← होमपेज</a>
+    </div>
+  </footer>
+
+  <script src="js/supabase-config.js?v=4"></script>
+  <script src="js/store-core.js?v=4"></script>
+  <script>
+    (async () => {
+      const { config, productsById } = await JAStore.loadStoreData();
+      const eco = config.ecommerce || {};
+
+      function render() {
+        const ev = JAStore.evaluateCart(JAStore.getCart(), productsById, eco, null);
+        const alertsEl = document.getElementById('cartAlerts');
+        const alerts = [];
+
+        if (!eco.onlineOrdersEnabled) {
+          alerts.push('<div class="ecom-notice"><strong>⚠️ लाइव ऑनलाइन चेकआउट अभी सेटअप मोड में है:</strong> सत्यापित मर्चेंट UPI ID, शॉप GPS पिन व Supabase बैकएंड कॉन्फ़िगर होने के बाद ऑनलाइन ऑर्डर शुरू होंगे। आप कार्ट तैयार करके स्टोर से व्हाट्सएप/कॉल पर उपलब्धता पूछ सकते हैं।</div>');
+        }
+        if (ev.blockedItems.length) {
+          alerts.push(`<div class="ecom-notice ecom-notice--err"><strong>प्रतिबंधित उत्पाद:</strong> ${JAStore.esc(ev.blockedItems.join(', '))} ऑनलाइन ऑर्डर नहीं किए जा सकते। कृपया इन्हें हटाएँ।</div>`);
+        }
+        if (ev.requiresPrescription) {
+          alerts.push('<div class="ecom-notice ecom-notice--info"><strong>📋 पर्चा (Prescription) आवश्यक:</strong> आपके कार्ट में Rx दवाइयाँ हैं। चेकआउट पर सुरक्षित प्राइवेट स्टोरेज में वैध चिकित्सक पर्चा अपलोड करना होगा (पब्लिक GitHub में नहीं)।</div>');
+        }
+        alertsEl.innerHTML = alerts.join('');
+
+        const wrap = document.getElementById('cartItemsWrap');
+        if (ev.lines.length === 0) {
+          wrap.innerHTML = `<div class="empty-state">आपका कार्ट खाली है। <a href="index.html#products" style="font-weight:800;">सभी दवाइयाँ देखें →</a></div>`;
+        } else {
+          wrap.innerHTML = ev.lines.map((l) => `
+            <div class="cart-item">
+              <img src="${JAStore.esc(l.image)}" alt="${JAStore.esc(l.name)}" />
+              <div>
+                <a href="medicine.html?id=${encodeURIComponent(l.id)}" style="font-weight:800;color:var(--ink);">${JAStore.esc(l.nameHi)}</a>
+                <div style="font-size:0.78rem;color:var(--ink-muted);">${JAStore.esc(l.drugCode)} • ${JAStore.esc(l.packSize)}</div>
+                <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
+                  ${l.prescriptionRequired ? '<span class="badge badge--rx">Rx</span>' : '<span class="badge badge--otc">OTC</span>'}
+                  ${l.isReturnable ? '<span class="badge badge--info">3-day returnable (unopened)</span>' : '<span class="badge badge--stock-out">Strict medicine return rule</span>'}
+                  ${!l.inStock ? '<span class="badge badge--rx">Out of stock</span>' : ''}
+                </div>
+              </div>
+              <div class="cart-item__actions" style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+                <strong style="font-size:1rem;color:var(--primary-dark);">${JAStore.fmtRs(l.lineTotal)}</strong>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <div class="qty-control">
+                    <button type="button" data-dec="${JAStore.esc(l.id)}" aria-label="Decrease">−</button>
+                    <span>${l.qty}</span>
+                    <button type="button" data-inc="${JAStore.esc(l.id)}" aria-label="Increase">+</button>
+                  </div>
+                  <button type="button" class="btn btn--secondary btn--sm" data-rm="${JAStore.esc(l.id)}" style="padding:5px 9px;">✕</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+
+          wrap.querySelectorAll('[data-dec]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.getAttribute('data-dec');
+            const cur = JAStore.getCart().find((x) => x.id === id);
+            JAStore.updateCartQty(id, (cur?.qty || 1) - 1);
+            render();
+          }));
+          wrap.querySelectorAll('[data-inc]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.getAttribute('data-inc');
+            const cur = JAStore.getCart().find((x) => x.id === id);
+            JAStore.updateCartQty(id, (cur?.qty || 0) + 1);
+            render();
+          }));
+          wrap.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
+            JAStore.removeFromCart(b.getAttribute('data-rm'));
+            render();
+          }));
+        }
+
+        const pct = Math.min(100, Math.round((ev.subtotal / ev.minSubtotal) * 100));
+        document.getElementById('minOrderBox').innerHTML = `
+          <div style="font-size:0.82rem;font-weight:700;color:${ev.meetsMinimum ? '#15803D' : '#B45309'};">
+            ${ev.meetsMinimum ? '✅ न्यूनतम ₹500 ऑर्डर पूरा हुआ!' : `न्यूनतम ₹500 के लिए ${JAStore.fmtRs(ev.remainingForMin)} और जोड़ें`}
+          </div>
+          <div class="min-order-bar"><div class="min-order-bar__fill" style="width:${pct}%;background:${ev.meetsMinimum ? '#16A34A' : '#D97706'};"></div></div>
+        `;
+
+        document.getElementById('summaryRows').innerHTML = `
+          <div class="summary-row"><span>पात्र आइटम कुल (${ev.itemCount})</span><strong>${JAStore.fmtRs(ev.subtotal)}</strong></div>
+          <div class="summary-row"><span>डिलीवरी शुल्क (${eco.deliveryMode === 'distance' ? 'दूरी अनुसार' : 'फिक्स्ड'})</span><strong>${ev.deliveryFeeKnown ? JAStore.fmtRs(ev.deliveryFee) : 'चेकआउट पर तय होगा'}</strong></div>
+          <div class="summary-row summary-row--total"><span>अनुमानित कुल (Prepaid)</span><span>${JAStore.fmtRs(ev.total)}</span></div>
+        `;
+
+        const btn = document.getElementById('proceedCheckoutBtn');
+        const blocked = ev.lines.length === 0 || !ev.meetsMinimum || ev.blockedItems.length > 0 || ev.hasOutOfStock;
+        btn.style.pointerEvents = blocked ? 'none' : 'auto';
+        btn.style.opacity = blocked ? '0.5' : '1';
+      }
+
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        JAStore.clearCart();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

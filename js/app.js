@@ -18,6 +18,8 @@
       navOnOrder: 'ऑर्डर सुविधा',
       navFeatured: 'लोकप्रिय उत्पाद',
       navProducts: 'सभी दवाइयाँ',
+      navTrack: 'ऑर्डर ट्रैक',
+      navCart: 'कार्ट',
       navAbout: 'हमारे बारे में',
       navContact: 'संपर्क करें',
       navCallBtn: '📞 कॉल करें',
@@ -25,23 +27,26 @@
       ctaWhatsappOrder: '📲 WhatsApp ऑर्डर',
       ctaOnOrder: 'On-Order / Pre-Order',
       ctaFeatured: 'लोकप्रिय उत्पाद देखें',
-      heroBadgeOrder: '🚚 On-Order • 1 दिन में उपलब्ध',
-      heroBadgeReal: 'असली केंद्र • डोंगरा अहीर (PMBJK 23694)',
+      heroBadgeOrder: '📍 5 किमी डिलीवरी • ₹500 न्यूनतम • Prepaid',
+      heroBadgeReal: 'असली केंद्र • डोंगरा अहीर (PMBJK23694)',
       posterZoomHint: '🔍 पूरा पोस्टर बड़ा देखें',
       onorderKicker: 'विशेष सेवा • डोंगरा अहीर',
-      onorderTitle: 'सारी दवाइयाँ मिलती हैं On Order — आज ऑर्डर, कल उपलब्ध!',
-      onorderDesc: 'यदि कोई दवाई तुरंत काउंटर पर उपलब्ध न हो तो चिंता न करें। WhatsApp पर पर्चा या नाम भेजें — अगले दिन शुद्ध एवं असली दवाई केंद्र पर तैयार मिलेगी।',
-      oo1Title: 'आज Order, कल दवाई (100%)',
-      oo1Desc: 'आज ऑर्डर देने पर अगले दिन 100% उपलब्धता की सुविधा।',
-      oo2Title: 'जनरल / फार्मा दवाइयाँ भी',
-      oo2Desc: 'सभी जरूरी जनरल व ब्रांडेड/फार्मा दवाइयाँ शुद्ध मानक के साथ Within 1 Day।',
+      onorderTitle: 'On-Order एवं मासिक Pre-Order सुविधा',
+      onorderDesc: 'यदि कोई दवाई तुरंत काउंटर पर उपलब्ध न हो, तो WhatsApp या कॉल पर अनुरोध भेजें। उपलब्धता एवं डिलीवरी समय हमेशा स्टोर द्वारा पुष्टि के अधीन होता है।',
+      oo1Title: 'ऑन-ऑर्डर व्यवस्था',
+      oo1Desc: 'स्टॉक व सप्लाई के अनुसार उपलब्धता और अनुमानित समय स्टोर द्वारा कन्फर्म किया जाता है।',
+      oo2Title: 'जेनेरिक व जनरल दवाइयाँ',
+      oo2Desc: 'वैध चिकित्सक पर्चे (जहाँ आवश्यक हो) और फार्मासिस्ट जाँच के उपरांत उपलब्ध।',
       oo3Title: 'महीने की दवाई (Pre-Order)',
-      oo3Desc: 'शुगर, बीपी, थायरॉयड व हृदय की नियमित मासिक दवाइयाँ Pre-Order पर उपलब्ध।',
-      oo4Title: 'कम रेट • सरकारी मानक',
-      oo4Desc: '100% शुद्ध दवा, सरकारी गुणवत्ता मानक — आपका विश्वास हमारी पहचान।',
+      oo3Desc: 'नियमित मासिक दवाइयों की समय पर व्यवस्था हेतु पहले से Pre-Order अनुरोध करें।',
+      oo4Title: 'Prepaid • 5 किमी सीमा',
+      oo4Desc: 'न्यूनतम ऑर्डर ₹500 • केवल Prepaid (No COD) • डिलीवरी शुल्क पहले दिखाया जाता है।',
       ooBtnWa: '📲 WhatsApp पर Order / Pre-Order करें',
       ooBtnCall: '📞 अभी कॉल करें',
       aboutDeskCaption: '🖥️ डिजिटल बिलिंग एवं फार्मासिस्ट परामर्श काउंटर — डोंगरा अहीर',
+      addToCartBtn: '🛒 कार्ट में जोड़ें',
+      addedToast: '✅ कार्ट में जुड़ गया!',
+      fullDetailsLink: 'पूरा विवरण पेज →',
       labelKendraCode: 'केंद्र कोड',
       labelHours: 'दुकान का समय',
       labelCatalogCount: 'उपलब्ध उत्पाद',
@@ -49,32 +54,32 @@
       stripPharmLabel: 'पंजीकृत फार्मासिस्ट',
       stripPhoneLabel: 'कॉल / व्हाट्सएप',
       stripEmailLabel: 'ऑफिशियल Gmail',
-      featuredKicker: 'सबसे अधिक बिकने वाले',
+      featuredKicker: 'लोकप्रिय श्रेणी',
       featuredTitle: 'लोकप्रिय जनऔषधि उत्पाद (Wellness & Daily Care)',
-      featuredDesc: 'च्यवनप्राश, व्हे प्रोटीन, पोषण कोकोआ, शिलाजीत, विटामिन C / D3 सिरप, फेरिफोस, बीटाडाइन व सैलिसाइलिक एसिड — हर उत्पाद किफ़ायती दाम पर।',
+      featuredDesc: 'च्यवनप्राश, व्हे प्रोटीन, पोषण कोकोआ, शिलाजीत, विटामिन C / D3 सिरप, फेरिफोस, बीटाडाइन व स्किन केयर उत्पाद।',
       catalogKicker: 'संपूर्ण दवाई सूची',
       catalogTitle: 'उपलब्ध जेनेरिक दवाइयाँ और उत्पाद',
-      catalogDesc: 'दवाई के नाम, सॉल्ट (जैसे Vildagliptin, Metformin, Folic Acid) या कोड से तुरंत खोजें।',
+      catalogDesc: 'दवाई के नाम, सॉल्ट, श्रेणी या उत्पाद कोड से तुरंत खोजें।',
       inStockOnlyLabel: 'केवल स्टॉक में उपलब्ध',
       searchPlaceholder: 'दवाई का नाम, सॉल्ट (जैसे Vildagliptin, Vitamin C) या कोड खोजें...',
       allCategory: 'सभी श्रेणियाँ',
-      inStock: 'उपलब्ध',
+      inStock: 'उपलब्ध (पुष्टि अधीन)',
       outOfStock: 'स्टॉक समाप्त',
       rxRequired: 'पर्चा आवश्यक (Rx)',
       otcLabel: 'OTC / सामान्य',
-      saveLabel: 'बचत',
+      saveLabel: 'संदर्भ अंतर',
       inquireBtn: 'WhatsApp पर पूछें',
       detailsBtn: 'विवरण',
       aboutKicker: 'जनऔषधि के बारे में',
-      aboutTitle: 'ब्रांडेड के बराबर गुणवत्ता, 50%–90% तक कम कीमत',
+      aboutTitle: 'किफ़ायती दाम पर गुणवत्ता-जांची जेनेरिक दवाइयाँ',
       aboutDesc: 'प्रधानमंत्री भारतीय जनऔषधि परियोजना (PMBJP) के अंतर्गत सभी दवाइयाँ प्रमाणित प्रयोगशालाओं में जांची हुई होती हैं और सीधे भरोसेमंद सप्लाई चेन से आती हैं।',
       feat1Title: 'प्रमाणित गुणवत्ता',
       feat1Desc: 'हर बैच गुणवत्ता जांच (Quality Tested) के बाद ही केंद्र पर उपलब्ध होता है।',
-      feat2Title: 'बड़ी बचत',
-      feat2Desc: 'शुगर, बीपी, गैस, बुखार व हृदय रोग की नियमित दवाइयों पर भारी बचत।',
+      feat2Title: 'पारदर्शी मूल्य',
+      feat2Desc: 'न्यूनतम ऑर्डर ₹500 (डिलीवरी शुल्क अलग से, भुगतान से पहले दिखाया जाएगा)।',
       feat3Title: 'पंजीकृत फार्मासिस्ट',
       feat3Desc: 'Sarla Yadav (D.Pharm) की देखरेख में सही सलाह व वैध पर्चे पर वितरण।',
-      feat4Title: 'पूर्णतः लाइसेंस प्राप्त',
+      feat4Title: 'लाइसेंस रिकॉर्ड',
       feat4Desc: 'FDA Haryana द्वारा पंजीकृत Form 20 एवं Form 21 रिटेल मेडिकल स्टोर।',
       btnViewLicenseSheet: 'लाइसेंस व DI विवरण पेज खोलें →',
       footerLicenseLink: 'लाइसेंस व DI रिकॉर्ड',
@@ -91,7 +96,7 @@
       lblYourMsg: 'दवाई का नाम / संदेश',
       btnSendWhatsapp: 'WhatsApp पर भेजें',
       btnSendEmail: 'Gmail पर भेजें',
-      footerDisclaimer: 'सूचना: दवाइयों का सेवन चिकित्सक के परामर्श अनुसार ही करें।',
+      footerDisclaimer: 'सूचना: यह वेबसाइट चिकित्सकीय सलाह का विकल्प नहीं है। आपातकाल में 112/108 पर कॉल करें।',
       copy: 'कॉपी करें',
       copied: 'कॉपी हो गया!',
       noResults: 'आपकी खोज से मेल खाने वाली कोई दवाई नहीं मिली। कृपया दूसरा नाम या सॉल्ट लिखकर खोजें।',
@@ -101,6 +106,8 @@
       navOnOrder: 'On-Order',
       navFeatured: 'Popular',
       navProducts: 'All Medicines',
+      navTrack: 'Track Order',
+      navCart: 'Cart',
       navAbout: 'About',
       navContact: 'Contact',
       navCallBtn: '📞 Call Us',
@@ -108,23 +115,26 @@
       ctaWhatsappOrder: '📲 Order on WhatsApp',
       ctaOnOrder: 'On-Order / Pre-Order',
       ctaFeatured: 'See Popular Products',
-      heroBadgeOrder: '🚚 On-Order • Next-Day Ready',
-      heroBadgeReal: 'Real Store • Dongra Ahir (PMBJK 23694)',
+      heroBadgeOrder: '📍 5 km Delivery • ₹500 Min • Prepaid',
+      heroBadgeReal: 'Real Store • Dongra Ahir (PMBJK23694)',
       posterZoomHint: '🔍 View Full Poster',
       onorderKicker: 'Special Service • Dongra Ahir',
-      onorderTitle: 'All Medicines Available On Order — Order Today, Get Tomorrow!',
-      onorderDesc: 'If any medicine isn’t on the shelf right now, send your prescription or medicine name on WhatsApp — we arrange genuine stock within 1 day.',
-      oo1Title: 'Order Today, Get Tomorrow',
-      oo1Desc: '100% next-day arrangement for medicines ordered today.',
-      oo2Title: 'General & Pharma Too',
-      oo2Desc: 'Genuine general and pharma medicines arranged Within 1 Day.',
+      onorderTitle: 'On-Order & Monthly Pre-Order Requests',
+      onorderDesc: 'If a medicine is not currently on the shelf, request it via WhatsApp or call. Availability and delivery estimates are always confirmed by the store.',
+      oo1Title: 'On-Order Arrangement',
+      oo1Desc: 'Availability and estimated timelines are confirmed by the store based on supplier stock.',
+      oo2Title: 'Generic & General Items',
+      oo2Desc: 'Dispensed after pharmacist verification and valid prescription where required.',
       oo3Title: 'Monthly Pre-Order',
-      oo3Desc: 'Convenient monthly Pre-Order for regular diabetes, BP, thyroid & cardiac medicines.',
-      oo4Title: 'Low Cost • Govt. Standards',
-      oo4Desc: 'Quality-tested medicines at affordable rates — your trust is our identity.',
+      oo3Desc: 'Submit regular monthly medicine pre-order requests in advance.',
+      oo4Title: 'Prepaid • 5 km Limit',
+      oo4Desc: '₹500 minimum subtotal • Prepaid only (No COD) • Delivery fee shown before payment.',
       ooBtnWa: '📲 Order / Pre-Order on WhatsApp',
       ooBtnCall: '📞 Call Now',
       aboutDeskCaption: '🖥️ Digital Billing & Pharmacist Consultation Desk — Dongra Ahir',
+      addToCartBtn: '🛒 Add to Cart',
+      addedToast: '✅ Added to cart!',
+      fullDetailsLink: 'Full details page →',
       labelKendraCode: 'Kendra Code',
       labelHours: 'Store Timings',
       labelCatalogCount: 'Products Listed',
@@ -132,32 +142,32 @@
       stripPharmLabel: 'Registered Pharmacist',
       stripPhoneLabel: 'Call / WhatsApp',
       stripEmailLabel: 'Official Gmail',
-      featuredKicker: 'Best Sellers',
+      featuredKicker: 'Popular Range',
       featuredTitle: 'Popular Jan Aushadhi Products & Wellness',
-      featuredDesc: 'Chyawanprash, Whey Protein, Poshan Cocoa, Shilajit, Vitamin C / D3 Syrup, Feriphos, Betadine & Salicylic Acid at affordable prices.',
+      featuredDesc: 'Chyawanprash, Whey Protein, Poshan Cocoa, Shilajit, Vitamin C / D3 Syrup, Feriphos & skin care products.',
       catalogKicker: 'Complete Catalog',
       catalogTitle: 'Available Generic Medicines & Products',
-      catalogDesc: 'Search instantly by medicine name, salt (e.g., Vildagliptin, Metformin, Folic Acid), or drug code.',
+      catalogDesc: 'Search by medicine name, salt, category, or product code.',
       inStockOnlyLabel: 'In Stock Only',
       searchPlaceholder: 'Search medicine name, salt (e.g. Vildagliptin, Vitamin C), or code...',
       allCategory: 'All Categories',
-      inStock: 'In Stock',
+      inStock: 'Available (confirm)',
       outOfStock: 'Out of Stock',
       rxRequired: 'Rx Required',
       otcLabel: 'OTC / General',
-      saveLabel: 'Save',
+      saveLabel: 'Ref diff',
       inquireBtn: 'Ask on WhatsApp',
       detailsBtn: 'Details',
       aboutKicker: 'About Janaushadhi',
-      aboutTitle: 'Branded-Equivalent Quality, 50%–90% Lower Prices',
-      aboutDesc: 'Under PMBJP, all generic medicines are quality-tested through certified laboratories and sourced directly through the official supply chain.',
+      aboutTitle: 'Affordable Quality-Tested Generic Medicines',
+      aboutDesc: 'Under PMBJP, generic medicines are sourced through approved quality-tested supply channels.',
       feat1Title: 'Quality Assured',
-      feat1Desc: 'Every batch is tested for safety and efficacy before reaching our counter.',
-      feat2Title: 'Real Savings',
-      feat2Desc: 'Major monthly savings on diabetes, BP, cardiac, gastric, and daily care medicines.',
+      feat1Desc: 'Quality-tested batches subject to regulatory storage and dispensing standards.',
+      feat2Title: 'Transparent Pricing',
+      feat2Desc: '₹500 minimum order before extra delivery fee shown clearly before payment.',
       feat3Title: 'Registered Pharmacist',
       feat3Desc: 'Dispensed responsibly under Sarla Yadav (D.Pharm) supervision.',
-      feat4Title: 'Fully Licensed',
+      feat4Title: 'License Record',
       feat4Desc: 'FDA Haryana registered Form 20 & Form 21 retail medical store.',
       btnViewLicenseSheet: 'Open License & DI Verification Page →',
       footerLicenseLink: 'License & DI Record',
@@ -174,7 +184,7 @@
       lblYourMsg: 'Medicine Name / Message',
       btnSendWhatsapp: 'Send on WhatsApp',
       btnSendEmail: 'Send via Gmail',
-      footerDisclaimer: 'Note: Always consume prescription medicines under qualified medical advice.',
+      footerDisclaimer: 'Note: Website info is not medical advice. For emergencies in India call 112 / 108.',
       copy: 'Copy',
       copied: 'Copied!',
       noResults: 'No matching medicines found. Try searching by generic salt or drug code.',
@@ -446,14 +456,14 @@
     }
     const kendraLabel = isRetail
       ? (isHi ? 'हमारे केंद्र पर (Store Price)' : 'At Our Store')
-      : (isHi ? 'जनऔषधि (Same Formula)' : 'Jan Aushadhi (Same)');
+      : (isHi ? 'जनऔषधि मूल्य (पुष्टि अधीन)' : 'Jan Aushadhi Price');
     const brandNote = p.compareBrand
-      ? `<span class="compare-brand">${isRetail ? (isHi ? 'तुलना' : 'MRP Ref') : (isHi ? 'समान उत्पाद तुलना' : 'Equivalent')}: ${esc(p.compareBrand)}</span>`
+      ? `<span class="compare-brand">${isHi ? 'बाजार संदर्भ (केवल जानकारी हेतु — बदलाव डॉक्टर की सलाह पर)' : 'Market ref (verify substitution with doctor)'}: ${esc(p.compareBrand)}</span>`
       : '';
     return `
       <div class="compare-box">
         <div class="compare-row compare-row--outside">
-          <span>${isRetail ? (isHi ? 'बाहर MRP' : 'Market MRP') : (isHi ? 'बाहर (Branded)' : 'Outside (Branded)')}</span>
+          <span>${isHi ? 'बाजार संदर्भ MRP' : 'Market Ref MRP'}</span>
           <strong>₹${mrp.toFixed(mrp % 1 === 0 ? 0 : 2)}</strong>
         </div>
         <div class="compare-row compare-row--kendra">
@@ -461,9 +471,15 @@
           <strong>₹${price.toFixed(price % 1 === 0 ? 0 : 2)}</strong>
         </div>
         ${brandNote}
-        ${saveRs > 0 ? `<span class="compare-save">${isHi ? `बचत ₹${saveRs} (${savePct}% OFF)` : `Save ₹${saveRs} (${savePct}% OFF)`}</span>` : ''}
+        ${saveRs > 0 ? `<span class="compare-save">${isHi ? `संदर्भ अंतर ₹${saveRs} (${savePct}%)` : `Ref diff ₹${saveRs} (${savePct}%)`}</span>` : ''}
       </div>
     `;
+  }
+
+  function addItemToCart(productId) {
+    if (!window.JAStore) return;
+    window.JAStore.addToCart(productId, 1);
+    showToast(t('addedToast'));
   }
 
   function renderProducts() {
@@ -483,6 +499,7 @@
         const rxBadge = p.prescriptionRequired
           ? `<span class="badge badge--rx">Rx • ${esc(p.schedule || 'H')}</span>`
           : `<span class="badge badge--otc">${esc(p.schedule || 'OTC')}</span>`;
+        const restricted = window.JAStore && window.JAStore.isRestrictedProduct(p);
         const waMsg = isHi
           ? `नमस्ते! क्या यह दवाई उपलब्ध है?\nनाम: ${p.name}\nकोड: ${p.drugCode || '-'}\nपैक: ${p.packSize}`
           : `Hello! Is this medicine available?\nName: ${p.name}\nCode: ${p.drugCode || '-'}\nPack: ${p.packSize}`;
@@ -501,7 +518,8 @@
             <div class="product-card__pack">${esc(p.category)} • ${esc(p.packSize)}</div>
             ${buildComparisonHtml(p, isHi)}
             <div class="product-card__actions" style="margin-top:auto;">
-              <a class="btn btn--whatsapp btn--sm" href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener">${esc(t('inquireBtn'))}</a>
+              ${restricted ? `<span class="badge badge--rx">${isHi ? 'प्रतिबंधित' : 'Restricted'}</span>` : `<button type="button" class="btn btn--cart-add btn--sm" data-cart-add="${esc(p.id)}">${esc(t('addToCartBtn'))}</button>`}
+              <a class="btn btn--whatsapp btn--sm" href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener">WA</a>
               <button type="button" class="btn btn--secondary btn--sm" data-open-id="${esc(p.id)}">${esc(t('detailsBtn'))}</button>
             </div>
           </article>
@@ -515,11 +533,17 @@
         if (product) openModal(product);
       });
     });
+    grid.querySelectorAll('[data-cart-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addItemToCart(btn.getAttribute('data-cart-add'));
+      });
+    });
   }
 
   function openModal(p) {
     const isHi = state.lang === 'hi';
     const savePct = calcSavingsPct(p.mrp, p.price);
+    const restricted = window.JAStore && window.JAStore.isRestrictedProduct(p);
     const waMsg = isHi
       ? `नमस्ते! मुझे यह दवाई / उत्पाद चाहिए:\n${p.name} (${p.drugCode})\nपैक: ${p.packSize}`
       : `Hello! I would like to inquire about:\n${p.name} (${p.drugCode})\nPack: ${p.packSize}`;
@@ -543,8 +567,16 @@
         <div class="modal__meta-box"><span>${isHi ? 'निर्माता' : 'Manufacturer'}</span><strong>${esc(p.manufacturer || 'PMBI Generic')}</strong></div>
         <div class="modal__meta-box"><span>${isHi ? 'स्टोरेज' : 'Storage'}</span><strong>${esc(p.storage || 'Cool dry place')}</strong></div>
       </div>
-      <a href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block">${esc(t('inquireBtn'))}</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        ${restricted ? '' : `<button type="button" class="btn btn--cart-add" style="flex:1;" id="modalCartAddBtn">${esc(t('addToCartBtn'))}</button>`}
+        <a href="${esc(buildWhatsAppUrl(waMsg))}" target="_blank" rel="noopener" class="btn btn--whatsapp" style="flex:1;">${esc(t('inquireBtn'))}</a>
+      </div>
+      <div style="margin-top:10px;text-align:center;">
+        <a href="medicine.html?id=${encodeURIComponent(p.id)}" style="font-size:0.84rem;font-weight:700;">${esc(t('fullDetailsLink'))}</a>
+      </div>
     `;
+    const mAdd = document.getElementById('modalCartAddBtn');
+    if (mAdd) mAdd.addEventListener('click', () => addItemToCart(p.id));
     const modal = document.getElementById('productModal');
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
@@ -638,6 +670,7 @@
 
   async function init() {
     wireEvents();
+    if (window.JAStore) window.JAStore.syncCartBadge();
     const [cfgRes, prodRes] = await Promise.all([
       fetch('data/config.json', { cache: 'no-store' }),
       fetch('data/products.json', { cache: 'no-store' }),

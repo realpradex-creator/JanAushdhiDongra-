@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>ऑर्डर ट्रैकिंग एवं My Orders — जनऔषधि केंद्र डोंगरा अहीर</title>
+  <link rel="canonical" href="https://realpradex-creator.github.io/JanAushdhiDongra-/orders.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark brand__mark--logo" aria-hidden="true">
+          <img src="assets/jan-aushadhi-logo.svg" alt="Jan Aushadhi Logo" class="brand__logo-img" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">जनऔषधि केंद्र डोंगरा अहीर</span>
+          <span class="brand__subtitle">Order Tracking &amp; My Orders</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="cart.html" class="cart-link">🛒 कार्ट <span class="cart-link__badge" data-cart-count hidden>0</span></a>
+        <a href="index.html" class="btn btn--secondary btn--sm">← होमपेज</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-header__kicker">Order Lifecycle • Transparent Status</span>
+          <h1 class="section-header__title">ऑर्डर ट्रैक करें एवं मेरे ऑर्डर (Order Tracking)</h1>
+          <p class="section-header__desc">आपकी स्वास्थ्य जानकारी गोपनीय रखी जाती है — केवल अधिकृत ग्राहक/ऑर्डर नंबर धारक ही अपना ऑर्डर देख सकता है।</p>
+        </div>
+      </div>
+
+      <div id="orderConfirmBox"></div>
+
+      <div class="ecom-card" style="margin-bottom:24px;">
+        <h2 style="margin:0 0 10px;font-size:1.05rem;font-weight:800;">ऑर्डर स्थिति क्रम (Standard Order Flow)</h2>
+        <div class="status-timeline" id="defaultTimeline"></div>
+        <p style="font-size:0.82rem;color:var(--ink-muted);margin:0;">
+          अन्य स्थितियाँ: <strong>Rejected (कारण सहित)</strong>, <strong>Cancelled</strong>, <strong>Refund Pending</strong>, <strong>Refunded</strong>।
+        </p>
+      </div>
+
+      <div class="ecom-grid">
+        <div class="ecom-card">
+          <h2 style="margin:0 0 12px;font-size:1.05rem;font-weight:800;">ऑर्डर खोजें (Track Order)</h2>
+          <form id="trackForm">
+            <div class="form-group">
+              <label for="tOrderNo">ऑर्डर नंबर (जैसे PMBJK-20261224-XXXXXX)</label>
+              <input id="tOrderNo" class="form-control" required placeholder="PMBJK-..." />
+            </div>
+            <button type="submit" class="btn btn--primary btn--sm">स्थिति देखें</button>
+          </form>
+          <div id="trackResult" style="margin-top:16px;"></div>
+        </div>
+
+        <div class="ecom-card">
+          <h2 style="margin:0 0 12px;font-size:1.05rem;font-weight:800;">शिकायत / रिटर्न अनुरोध (Complaint / Return)</h2>
+          <p style="font-size:0.84rem;color:var(--ink-muted);margin:0 0 12px;">
+            गलत, क्षतिग्रस्त, दोषपूर्ण या एक्सपायर्ड उत्पाद पर तुरंत संपर्क करें। पात्र नॉन-मेडिसिन उत्पादों के लिए 3-दिन की रिटर्न विंडो। <a href="return-refund-policy.html">रिटर्न नीति पढ़ें →</a>
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <a class="btn btn--whatsapp btn--sm" href="https://wa.me/917703935931?text=Namaste%2C%20I%20have%20an%20order%20support%20or%20complaint%20request." target="_blank" rel="noopener">WhatsApp सहायता</a>
+            <a class="btn btn--secondary btn--sm" href="mailto:janaushadhidongra@gmail.com?subject=Order%20Support%20%2F%20Return%20Request">✉️ Gmail पर शिकायत दर्ज करें</a>
+            <a class="btn btn--secondary btn--sm" href="grievance-redressal.html">Grievance Redressal विवरण</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/supabase-config.js?v=4"></script>
+  <script src="js/store-core.js?v=4"></script>
+  <script>
+    (async () => {
+      JAStore.syncCartBadge();
+      const { config } = await JAStore.loadStoreData();
+      const sb = JAStore.getSupabaseConfig(config);
+
+      const steps = [
+        ['pending_payment', '1. Pending Payment'],
+        ['payment_verification', '2. Payment Verification'],
+        ['prescription_review', '3. Rx Review (if req.)'],
+        ['confirmed', '4. Confirmed'],
+        ['preparing', '5. Preparing'],
+        ['out_for_delivery', '6. Out for Delivery'],
+        ['delivered', '7. Delivered'],
+      ];
+
+      function renderTimeline(currentKey) {
+        const curStep = (JAStore.ORDER_STATUSES[currentKey] || {}).step || 0;
+        document.getElementById('defaultTimeline').innerHTML = steps.map(([k, label], idx) => {
+          const stepNum = idx + 1;
+          const cls = curStep === 0 ? '' : stepNum < curStep ? 'is-done' : stepNum === curStep ? 'is-current' : '';
+          return `<div class="status-step ${cls}">${JAStore.esc(label)}</div>`;
+        }).join('');
+      }
+
+      renderTimeline('');
+
+      const lastRaw = sessionStorage.getItem('ja_last_order');
+      if (lastRaw) {
+        try {
+          const d = JSON.parse(lastRaw);
+          if (d?.order?.order_number) {
+            renderTimeline(d.order.status);
+            document.getElementById('orderConfirmBox').innerHTML = `
+              <div class="ecom-notice ecom-notice--ok">
+                <strong>✅ ऑर्डर अनुरोध प्राप्त हुआ: ${JAStore.esc(d.order.order_number)}</strong><br>
+                स्थिति: <strong>${JAStore.esc(JAStore.ORDER_STATUSES[d.order.status]?.hi || d.order.status)}</strong> •
+                कुल देय राशि: <strong>${JAStore.fmtRs(d.order.total_amount)}</strong>
+                <div style="margin-top:8px;">
+                  <button type="button" class="btn btn--secondary btn--sm" onclick="window.print()">🖨️ डिजिटल इनवॉइस प्रिंट करें</button>
+                </div>
+              </div>
+            `;
+          }
+        } catch {}
+      }
+
+      document.getElementById('trackForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const el = document.getElementById('trackResult');
+        if (!sb.configured) {
+          el.innerHTML = '<div class="ecom-notice">लाइव ऑर्डर ट्रैकिंग Supabase बैकएंड कनेक्ट होने के बाद शुरू होगी। अभी के लिए कृपया अपना ऑर्डर नंबर <a href="tel:+917703935931">+91-7703935931</a> या <a href="mailto:janaushadhidongra@gmail.com">janaushadhidongra@gmail.com</a> पर साझा करें।</div>';
+          return;
+        }
+        el.innerHTML = '<div class="ecom-notice ecom-notice--info">सुरक्षित प्रमाणीकरण के बाद ही आपका ऑर्डर विवरण दिखाया जाएगा। कृपया OTP / ईमेल लॉगिन करें।</div>';
+      });
+    })();
+  </script>
+</body>
+</html>

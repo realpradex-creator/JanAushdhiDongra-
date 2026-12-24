@@ -8,7 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="canonical" href="https://realpradex-creator.github.io/JanAushdhiDongra-/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Pharmacy",
+    "name": "Pradhan Mantri Bhartiya Jan Aushadhi Kendra, Dongra Ahir",
+    "identifier": "PMBJK23694",
+    "telephone": "+91-7703935931",
+    "email": "janaushadhidongra@gmail.com",
+    "url": "https://realpradex-creator.github.io/JanAushdhiDongra-/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop No. 62, Near Dongra Chowk, Narnaul Road, Village Dongra Ahir, Tehsil Kanina",
+      "addressLocality": "Mahendergarh",
+      "addressRegion": "Haryana",
+      "postalCode": "123021",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Su 08:00-21:00"
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=4" />
   <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
 </head>
 <body>
@@ -21,7 +42,7 @@
         </span>
         <span class="brand__text">
           <span class="brand__title" id="headerTitle">जनऔषधि केंद्र डोंगरा अहीर</span>
-          <span class="brand__subtitle" id="headerSubtitle">PMBJK 23694 • Generic Medicines</span>
+          <span class="brand__subtitle" id="headerSubtitle">PMBJK23694 • Generic Medicines</span>
         </span>
       </a>
 
@@ -29,7 +50,7 @@
         <a href="#onorder" class="nav__link" data-i18n="navOnOrder">ऑर्डर सुविधा</a>
         <a href="#featured" class="nav__link" data-i18n="navFeatured">लोकप्रिय उत्पाद</a>
         <a href="#products" class="nav__link" data-i18n="navProducts">सभी दवाइयाँ</a>
-        <a href="#about" class="nav__link" data-i18n="navAbout">हमारे बारे में</a>
+        <a href="orders.html" class="nav__link" data-i18n="navTrack">ऑर्डर ट्रैक</a>
         <a href="#contact" class="nav__link" data-i18n="navContact">संपर्क करें</a>
       </nav>
 
@@ -38,7 +59,9 @@
           <button type="button" class="lang-toggle__btn is-active" id="langHiBtn" data-lang="hi">हिंदी</button>
           <button type="button" class="lang-toggle__btn" id="langEnBtn" data-lang="en">EN</button>
         </div>
-        <a href="#contact" class="btn btn--primary btn--sm btn--header-di" id="headerCallBtn" data-i18n="navCallBtn">📞 कॉल करें</a>
+        <a href="cart.html" class="cart-link" id="headerCartLink" aria-label="Shopping Cart">
+          🛒 <span data-i18n="navCart">कार्ट</span> <span class="cart-link__badge" data-cart-count hidden>0</span>
+        </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -81,10 +104,10 @@
         <div class="hero__media">
           <div class="hero__image-wrap hero__image-wrap--real">
             <img src="assets/store-interior.jpg" alt="Pradhan Mantri Jan Aushadhi Kendra Dongra Ahir real store interior" />
-            <div class="hero-badge hero-badge--top" data-i18n="heroBadgeOrder">🚚 On-Order • 1 दिन में उपलब्ध</div>
+            <div class="hero-badge hero-badge--top" data-i18n="heroBadgeOrder">📍 5 किमी डिलीवरी • ₹500 न्यूनतम • Prepaid</div>
             <div class="hero-badge hero-badge--bottom">
               <span class="hero-badge__dot" aria-hidden="true"></span>
-              <span data-i18n="heroBadgeReal">असली केंद्र • डोंगरा अहीर (PMBJK 23694)</span>
+              <span data-i18n="heroBadgeReal">असली केंद्र • डोंगरा अहीर (PMBJK23694)</span>
             </div>
           </div>
         </div>
@@ -133,48 +156,48 @@
       </div>
     </section>
 
-    <!-- NEW: On-Order & Monthly Pre-Order Spotlight Section -->
+    <!-- NEW: On-Order & Monthly Pre-Order Spotlight Section (Compliance-Safe Wording) -->
     <section class="section onorder-section" id="onorder">
       <div class="container">
         <div class="onorder-grid">
           <div class="onorder-poster-wrap">
             <button type="button" class="onorder-poster-btn" id="posterZoomBtn" aria-label="View full poster">
-              <img src="assets/on-order-poster.jpg" alt="सारी दवाइयाँ मिलती हैं On Order — आज ऑर्डर दें, कल दवाई पाएं" loading="lazy" />
+              <img src="assets/on-order-poster.jpg" alt="On Order और Pre-Order दवाई अनुरोध जानकारी" loading="lazy" />
               <span class="onorder-poster-hint" data-i18n="posterZoomHint">🔍 पूरा पोस्टर बड़ा देखें</span>
             </button>
           </div>
           <div class="onorder-content">
             <span class="section-header__kicker" data-i18n="onorderKicker">विशेष सेवा • डोंगरा अहीर</span>
-            <h2 class="section-header__title" data-i18n="onorderTitle">सारी दवाइयाँ मिलती हैं On Order — आज ऑर्डर, कल उपलब्ध!</h2>
-            <p class="section-header__desc" data-i18n="onorderDesc">यदि कोई दवाई तुरंत काउंटर पर उपलब्ध न हो तो चिंता न करें। WhatsApp पर पर्चा या नाम भेजें — अगले दिन शुद्ध एवं असली दवाई केंद्र पर तैयार मिलेगी।</p>
+            <h2 class="section-header__title" data-i18n="onorderTitle">On-Order एवं मासिक Pre-Order सुविधा</h2>
+            <p class="section-header__desc" data-i18n="onorderDesc">यदि कोई दवाई तुरंत काउंटर पर उपलब्ध न हो, तो WhatsApp या कॉल पर अनुरोध भेजें। उपलब्धता एवं डिलीवरी समय हमेशा स्टोर द्वारा पुष्टि के अधीन होता है।</p>
 
             <div class="onorder-cards">
               <div class="onorder-card">
                 <span class="onorder-card__icon" aria-hidden="true">⏱️</span>
                 <div>
-                  <h3 data-i18n="oo1Title">आज Order, कल दवाई (100%)</h3>
-                  <p data-i18n="oo1Desc">आज ऑर्डर देने पर अगले दिन 100% उपलब्धता की सुविधा।</p>
+                  <h3 data-i18n="oo1Title">ऑन-ऑर्डर व्यवस्था</h3>
+                  <p data-i18n="oo1Desc">स्टॉक व सप्लाई के अनुसार उपलब्धता और अनुमानित समय स्टोर द्वारा कन्फर्म किया जाता है।</p>
                 </div>
               </div>
               <div class="onorder-card">
                 <span class="onorder-card__icon" aria-hidden="true">💊</span>
                 <div>
-                  <h3 data-i18n="oo2Title">जनरल / फार्मा दवाइयाँ भी</h3>
-                  <p data-i18n="oo2Desc">सभी जरूरी जनरल व ब्रांडेड/फार्मा दवाइयाँ शुद्ध मानक के साथ Within 1 Day।</p>
+                  <h3 data-i18n="oo2Title">जेनेरिक व जनरल दवाइयाँ</h3>
+                  <p data-i18n="oo2Desc">वैध चिकित्सक पर्चे (जहाँ आवश्यक हो) और फार्मासिस्ट जाँच के उपरांत उपलब्ध।</p>
                 </div>
               </div>
               <div class="onorder-card">
                 <span class="onorder-card__icon" aria-hidden="true">📅</span>
                 <div>
                   <h3 data-i18n="oo3Title">महीने की दवाई (Pre-Order)</h3>
-                  <p data-i18n="oo3Desc">शुगर, बीपी, थायरॉयड व हृदय की नियमित मासिक दवाइयाँ Pre-Order पर उपलब्ध।</p>
+                  <p data-i18n="oo3Desc">नियमित मासिक दवाइयों की समय पर व्यवस्था हेतु पहले से Pre-Order अनुरोध करें।</p>
                 </div>
               </div>
               <div class="onorder-card">
                 <span class="onorder-card__icon" aria-hidden="true">🛡️</span>
                 <div>
-                  <h3 data-i18n="oo4Title">कम रेट • सरकारी मानक</h3>
-                  <p data-i18n="oo4Desc">100% शुद्ध दवा, सरकारी गुणवत्ता मानक — आपका विश्वास हमारी पहचान।</p>
+                  <h3 data-i18n="oo4Title">Prepaid • 5 किमी सीमा</h3>
+                  <p data-i18n="oo4Desc">न्यूनतम ऑर्डर ₹500 • केवल Prepaid (No COD) • डिलीवरी शुल्क पहले दिखाया जाता है।</p>
                 </div>
               </div>
             </div>
@@ -247,7 +270,7 @@
         </div>
         <div>
           <span class="section-header__kicker" data-i18n="aboutKicker">जनऔषधि के बारे में</span>
-          <h2 class="section-header__title" data-i18n="aboutTitle">ब्रांडेड के बराबर गुणवत्ता, 50%–90% तक कम कीमत</h2>
+          <h2 class="section-header__title" data-i18n="aboutTitle">किफ़ायती दाम पर गुणवत्ता-जांची जेनेरिक दवाइयाँ</h2>
           <p class="section-header__desc" data-i18n="aboutDesc">प्रधानमंत्री भारतीय जनऔषधि परियोजना (PMBJP) के अंतर्गत सभी दवाइयाँ प्रमाणित प्रयोगशालाओं में जांची हुई होती हैं और सीधे भरोसेमंद सप्लाई चेन से आती हैं।</p>
           <div class="feature-list">
             <div class="feature-item">
@@ -341,7 +364,7 @@
     </div>
   </div>
 
-  <!-- Clean Footer (No public Admin link!) -->
+  <!-- Clean Footer (Complete Policy Directory — No public Admin link!) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
@@ -353,18 +376,48 @@
           <a href="#onorder" data-i18n="navOnOrder">ऑर्डर सुविधा</a>
           <a href="#featured" data-i18n="navFeatured">लोकप्रिय उत्पाद</a>
           <a href="#products" data-i18n="navProducts">सभी दवाइयाँ</a>
-          <a href="#about" data-i18n="navAbout">हमारे बारे में</a>
-          <a href="compliance.html" data-i18n="footerLicenseLink">लाइसेंस व DI रिकॉर्ड</a>
+          <a href="cart.html" data-i18n="navCart">कार्ट</a>
+          <a href="orders.html" data-i18n="navTrack">ऑर्डर ट्रैक</a>
           <a href="#contact" data-i18n="navContact">संपर्क करें</a>
         </div>
       </div>
+
+      <div class="footer-policy-grid">
+        <div>
+          <h4>Store &amp; Help</h4>
+          <a href="faq.html">FAQs</a>
+          <a href="compliance.html" data-i18n="footerLicenseLink">License &amp; DI Record</a>
+          <a href="grievance-redressal.html">Grievance Redressal</a>
+        </div>
+        <div>
+          <h4>Orders &amp; Delivery</h4>
+          <a href="shipping-policy.html">Shipping Policy (5 km)</a>
+          <a href="cancellation-policy.html">Cancellation Policy</a>
+          <a href="return-refund-policy.html">Return &amp; Refund Policy</a>
+        </div>
+        <div>
+          <h4>Legal &amp; Safety</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="medical-disclaimer.html">Medical Disclaimer</a>
+        </div>
+        <div>
+          <h4>Emergency &amp; Support</h4>
+          <a href="tel:+917703935931">📞 +91-7703935931</a>
+          <a href="mailto:janaushadhidongra@gmail.com">✉️ janaushadhidongra@gmail.com</a>
+          <span style="display:block;color:#FCD34D;font-size:0.78rem;margin-top:4px;">Emergency (India): Call 112 / 108</span>
+        </div>
+      </div>
+
       <div class="footer-bottom">
-        <span id="footerCopy">© 2026 Pradhan Mantri Jan Aushadhi Kendra, Dongra Ahir (PMBJK 23694).</span>
+        <span id="footerCopy">© 2026 Pradhan Mantri Bhartiya Jan Aushadhi Kendra, Dongra Ahir (PMBJK23694).</span>
         <span data-i18n="footerDisclaimer">सूचना: दवाइयों का सेवन चिकित्सक के परामर्श अनुसार ही करें।</span>
       </div>
     </div>
   </footer>
 
-  <script src="js/app.js?v=2"></script>
+  <script src="js/supabase-config.js?v=4"></script>
+  <script src="js/store-core.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>चेकआउट (Checkout) — जनऔषधि केंद्र डोंगरा अहीर (PMBJK23694)</title>
+  <link rel="canonical" href="https://realpradex-creator.github.io/JanAushdhiDongra-/checkout.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark brand__mark--logo" aria-hidden="true">
+          <img src="assets/jan-aushadhi-logo.svg" alt="Jan Aushadhi Logo" class="brand__logo-img" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">जनऔषधि केंद्र डोंगरा अहीर</span>
+          <span class="brand__subtitle">Secure Prepaid Checkout</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="cart.html" class="btn btn--secondary btn--sm">← वापस कार्ट</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-header__kicker">Prepaid Only • No Cash on Delivery • 5 km Limit</span>
+          <h1 class="section-header__title">सुरक्षित चेकआउट (Checkout)</h1>
+          <p class="section-header__desc">ऑर्डर स्थिति तब तक <strong>Pending Payment</strong> रहेगी जब तक स्टोर बैंक/मर्चेंट रसीद से भुगतान सत्यापित न कर ले।</p>
+        </div>
+      </div>
+
+      <div id="checkoutStatus"></div>
+
+      <form id="checkoutForm" class="ecom-grid">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <!-- Step 1: Customer Details -->
+          <div class="ecom-card">
+            <h2 style="margin:0 0 12px;font-size:1.05rem;font-weight:800;">1. ग्राहक विवरण (Guest / OTP Account)</h2>
+            <p style="margin:0 0 12px;font-size:0.82rem;color:var(--ink-muted);">OTP लॉगिन तभी सक्रिय होगा जब Supabase Phone Auth/SMS प्रोवाइडर कॉन्फ़िगर हो। अभी गेस्ट चेकआउट उपलब्ध है।</p>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+              <div class="form-group">
+                <label for="cName">पूरा नाम *</label>
+                <input id="cName" class="form-control" required placeholder="जैसे: रमेश यादव" />
+              </div>
+              <div class="form-group">
+                <label for="cPhone">मोबाइल नंबर *</label>
+                <input id="cPhone" type="tel" class="form-control" required pattern="[0-9+\-\s]{10,15}" placeholder="10 अंकों का मोबाइल नंबर" />
+              </div>
+              <div class="form-group" style="grid-column:1 / -1;">
+                <label for="cEmail">ईमेल (डिजिटल इनवॉइस हेतु — वैकल्पिक)</label>
+                <input id="cEmail" type="email" class="form-control" placeholder="name@example.com" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Delivery Address & 5 km Geolocation Check -->
+          <div class="ecom-card">
+            <h2 style="margin:0 0 12px;font-size:1.05rem;font-weight:800;">2. डिलीवरी पता एवं 5 किमी सत्यापन</h2>
+            <div class="form-group">
+              <label for="aLine1">पूरा पता (मकान / गली / मोहल्ला) *</label>
+              <textarea id="aLine1" class="form-control" rows="2" required placeholder="मकान नं., गली, गाँव डोंगरा अहीर..."></textarea>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;">
+              <div class="form-group">
+                <label for="aLandmark">पास की पहचान (Landmark)</label>
+                <input id="aLandmark" class="form-control" placeholder="जैसे: डोंगरा चौक के पास" />
+              </div>
+              <div class="form-group">
+                <label for="aPin">पिन कोड *</label>
+                <input id="aPin" class="form-control" required pattern="[0-9]{6}" placeholder="123021" value="123021" />
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;">
+              <button type="button" class="btn btn--secondary btn--sm" id="detectGpsBtn">📍 मेरी लोकेशन से दूरी जाँचें</button>
+              <span id="gpsResult" style="font-size:0.84rem;font-weight:700;color:var(--ink-muted);">लोकेशन जाँच लंबित</span>
+            </div>
+            <input type="hidden" id="cLat" />
+            <input type="hidden" id="cLng" />
+            <p style="margin:8px 0 0;font-size:0.78rem;color:var(--ink-muted);">अंतिम दूरी सर्वर द्वारा शॉप GPS पिन से पुनः सत्यापित की जाती है (केवल ग्राहक द्वारा लिखे पते पर भरोसा नहीं किया जाता)।</p>
+          </div>
+
+          <!-- Step 3: Prescription Upload (Shown ONLY when Rx item is in cart) -->
+          <div class="ecom-card" id="rxSection" hidden>
+            <h2 style="margin:0 0 8px;font-size:1.05rem;font-weight:800;">3. वैध चिकित्सक पर्चा (Prescription Upload)</h2>
+            <p style="margin:0 0 12px;font-size:0.84rem;color:var(--ink-muted);">आपके कार्ट में Rx दवाई है। पर्चा केवल निजी/एन्क्रिप्टेड <strong>Supabase Private Storage</strong> में सेव होगा — कभी भी पब्लिक GitHub या खुले फ़ोल्डर में नहीं।</p>
+            <input type="file" id="rxFile" accept="image/jpeg,image/png,image/webp,application/pdf" class="form-control" />
+            <p id="rxNotice" style="margin:8px 0 0;font-size:0.78rem;color:#991B1B;"></p>
+          </div>
+
+          <!-- Step 4: Payment & Consent -->
+          <div class="ecom-card">
+            <h2 style="margin:0 0 10px;font-size:1.05rem;font-weight:800;">4. भुगतान तरीका (केवल Prepaid — No COD)</h2>
+            <div class="ecom-notice ecom-notice--info" id="upiInfoBox" style="margin-bottom:14px;"></div>
+            <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 12px;">
+              <strong>सुरक्षा नियम:</strong> स्क्रीनशॉट या ब्राउज़र मैसेज को भुगतान का प्रमाण नहीं माना जाता। स्टोर केवल वास्तविक बैंक/मर्चेंट खाते में राशि की पुष्टि के बाद ही ऑर्डर कन्फर्म करेगा। कभी भी UPI PIN या कार्ड नंबर दर्ज न करें।
+            </p>
+            <label class="consent-box">
+              <input type="checkbox" id="chkTerms" required />
+              <span>मैं <a href="terms.html" target="_blank">नियम एवं शर्तें</a>, <a href="privacy-policy.html" target="_blank">गोपनीयता नीति</a>, <a href="shipping-policy.html" target="_blank">शिपिंग</a>, <a href="cancellation-policy.html" target="_blank">कैंसिलेशन</a>, <a href="return-refund-policy.html" target="_blank">रिटर्न/रिफंड नीति</a> और <a href="medical-disclaimer.html" target="_blank">मेडिकल डिस्क्लेमर</a> से सहमत हूँ।</span>
+            </label>
+            <label class="consent-box">
+              <input type="checkbox" id="chkPrepaid" required />
+              <span>मैं समझता/समझती हूँ कि यह ऑर्डर <strong>Prepaid Only (No COD)</strong> है, उपलब्धता व डिलीवरी समय स्टोर द्वारा पुष्टि उपरांत तय होगा, और भुगतान रसीद सत्यापित होने तक स्थिति <strong>Pending Payment</strong> रहेगी।</span>
+            </label>
+            <label class="consent-box" id="chkRxWrap" hidden>
+              <input type="checkbox" id="chkRx" />
+              <span>मैं पुष्टि करता/करती हूँ कि मेरे पास Rx दवाइयों के लिए पंजीकृत चिकित्सक (RMP) का वैध पर्चा है।</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="ecom-card">
+          <h2 style="margin:0 0 12px;font-size:1.08rem;font-weight:800;">अंतिम ऑर्डर सारांश</h2>
+          <div id="coItemsList" style="font-size:0.84rem;margin-bottom:12px;"></div>
+          <div id="coSummary"></div>
+          <button type="submit" class="btn btn--primary btn--block" id="placeOrderBtn" style="margin-top:16px;">ऑर्डर सबमिट करें (Pending Payment)</button>
+          <p style="margin:10px 0 0;font-size:0.78rem;color:var(--ink-muted);" id="coAvailabilityNote">स्टोर खुलने के समय: सुबह 8:00 – रात 9:00 • सहायता: <a href="tel:+917703935931">+91-7703935931</a></p>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/supabase-config.js?v=4"></script>
+  <script src="js/store-core.js?v=4"></script>
+  <script>
+    (async () => {
+      const { config, productsById } = await JAStore.loadStoreData();
+      const eco = config.ecommerce || {};
+      const sb = JAStore.getSupabaseConfig(config);
+      let distanceKm = null;
+      const clientReqId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random());
+
+      function renderSummary() {
+        const ev = JAStore.evaluateCart(JAStore.getCart(), productsById, eco, distanceKm);
+        const rxSec = document.getElementById('rxSection');
+        const chkRxWrap = document.getElementById('chkRxWrap');
+        rxSec.hidden = !ev.requiresPrescription;
+        chkRxWrap.hidden = !ev.requiresPrescription;
+        document.getElementById('chkRx').required = ev.requiresPrescription;
+
+        if (ev.requiresPrescription && !sb.configured) {
+          document.getElementById('rxNotice').textContent = 'Supabase Private Storage अभी कॉन्फ़िगर नहीं है, इसलिए इस समय पर्चा अपलोड अवरुद्ध है (सुरक्षा कारणों से पर्चा पब्लिक GitHub में अपलोड नहीं किया जाता)।';
+        }
+
+        const upiBox = document.getElementById('upiInfoBox');
+        if (eco.merchantUpiId) {
+          upiBox.innerHTML = `<strong>सत्यापित Merchant UPI:</strong> <code>${JAStore.esc(eco.merchantUpiId)}</code> (${JAStore.esc(eco.merchantUpiName || '')})<br>भुगतान के बाद अपना ऑर्डर नंबर संदर्भ रखें।`;
+        } else {
+          upiBox.innerHTML = '<strong>Merchant UPI अभी कॉन्फ़िगर नहीं है:</strong> सुरक्षा नियमों के तहत कोई निजी UPI ID या नकली QR हार्डकोड नहीं किया गया है। स्टोर मालिक के Admin सेटअप के बाद ही सत्यापित मर्चेंट UPI दिखेगा।';
+        }
+
+        document.getElementById('coItemsList').innerHTML = ev.lines.length
+          ? ev.lines.map((l) => `<div class="summary-row"><span>${JAStore.esc(l.nameHi)} × ${l.qty}</span><span>${JAStore.fmtRs(l.lineTotal)}</span></div>`).join('')
+          : '<div class="ecom-notice ecom-notice--err">कार्ट खाली है।</div>';
+
+        document.getElementById('coSummary').innerHTML = `
+          <div class="summary-row"><span>पात्र सबटोटल</span><strong>${JAStore.fmtRs(ev.subtotal)}</strong></div>
+          <div class="summary-row"><span>डिलीवरी शुल्क (${eco.deliveryMode === 'distance' ? 'दूरी आधारित' : 'फिक्स्ड'})</span><strong>${ev.deliveryFeeKnown ? JAStore.fmtRs(ev.deliveryFee) : 'GPS के बाद तय'}</strong></div>
+          <div class="summary-row summary-row--total"><span>कुल देय राशि (Prepaid)</span><span>${JAStore.fmtRs(ev.total)}</span></div>
+        `;
+
+        const btn = document.getElementById('placeOrderBtn');
+        const ready = sb.configured && ev.canSubmitToBackend;
+        btn.disabled = !ready;
+        btn.style.opacity = ready ? '1' : '0.55';
+        const statusEl = document.getElementById('checkoutStatus');
+        if (!sb.configured || !eco.onlineOrdersEnabled) {
+          statusEl.innerHTML = '<div class="ecom-notice"><strong>ऑनलाइन ऑर्डरिंग अभी लाइव नहीं है (सुरक्षा गेट सक्रिय):</strong> कृपया पहले <code>docs/ECOMMERCE_SETUP.md</code> के अनुसार Supabase, शॉप GPS पिन, मर्चेंट UPI और हरियाणा ड्रग लाइसेंस अनुमतियाँ सत्यापित करें। तब तक ग्राहक कार्ट से उपलब्धता पूछने हेतु <a href="tel:+917703935931"><strong>+91-7703935931</strong></a> पर कॉल या WhatsApp कर सकते हैं।</div>';
+        } else if (!ev.meetsMinimum) {
+          statusEl.innerHTML = `<div class="ecom-notice ecom-notice--err">न्यूनतम ऑर्डर ₹${ev.minSubtotal} होना चाहिए। कृपया ${JAStore.fmtRs(ev.remainingForMin)} और जोड़ें।</div>`;
+        } else if (ev.areaStatus === 'out_of_area') {
+          statusEl.innerHTML = `<div class="ecom-notice ecom-notice--err">आपका पता दुकान से ${distanceKm.toFixed(2)} किमी दूर है (सीमा: 5 किमी)। ऑर्डर स्वीकार नहीं किया जा सकता।</div>`;
+        } else {
+          statusEl.innerHTML = '';
+        }
+      }
+
+      document.getElementById('detectGpsBtn').addEventListener('click', () => {
+        const res = document.getElementById('gpsResult');
+        if (!navigator.geolocation) {
+          res.textContent = 'ब्राउज़र में GPS उपलब्ध नहीं है।';
+          return;
+        }
+        res.textContent = 'लोकेशन ली जा रही है...';
+        navigator.geolocation.getCurrentPosition((pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          document.getElementById('cLat').value = String(lat);
+          document.getElementById('cLng').value = String(lng);
+          if (eco.shopLat == null || eco.shopLng == null) {
+            distanceKm = null;
+            res.textContent = 'GPS प्राप्त हुआ, पर स्टोर पिन अभी कॉन्फ़िगर नहीं है।';
+          } else {
+            distanceKm = JAStore.haversineKm(eco.shopLat, eco.shopLng, lat, lng);
+            const ok = distanceKm <= (eco.maxDeliveryKm || 5);
+            res.style.color = ok ? '#15803D' : '#B91C1C';
+            res.textContent = ok
+              ? `✅ डिलीवरी क्षेत्र में (${distanceKm.toFixed(2)} किमी)`
+              : `❌ डिलीवरी सीमा से बाहर (${distanceKm.toFixed(2)} किमी / अधिकतम 5 किमी)`;
+          }
+          renderSummary();
+        }, () => {
+          res.style.color = '#B91C1C';
+          res.textContent = 'लोकेशन अनुमति अस्वीकृत हुई। कृपया GPS चालू करें।';
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      });
+
+      document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('checkoutStatus');
+        if (!sb.configured || !eco.onlineOrdersEnabled) {
+          statusEl.innerHTML = '<div class="ecom-notice ecom-notice--err">ऑर्डर सबमिट अवरुद्ध: Supabase बैकएंड एवं सत्यापित स्टोर सेटिंग्स अभी सक्रिय नहीं हैं। कोई नकली ऑर्डर नहीं बनाया गया।</div>';
+          return;
+        }
+        const ev = JAStore.evaluateCart(JAStore.getCart(), productsById, eco, distanceKm);
+        const payload = {
+          client_request_id: clientReqId,
+          customer: {
+            full_name: document.getElementById('cName').value.trim(),
+            phone: document.getElementById('cPhone').value.trim(),
+            email: document.getElementById('cEmail').value.trim(),
+          },
+          address: {
+            line1: document.getElementById('aLine1').value.trim(),
+            landmark: document.getElementById('aLandmark').value.trim(),
+            pincode: document.getElementById('aPin').value.trim(),
+            latitude: Number(document.getElementById('cLat').value),
+            longitude: Number(document.getElementById('cLng').value),
+          },
+          items: ev.lines.map((l) => ({ drug_code: l.drugCode, quantity: l.qty })),
+          consent_accepted: document.getElementById('chkTerms').checked && document.getElementById('chkPrepaid').checked,
+        };
+        const btn = document.getElementById('placeOrderBtn');
+        btn.disabled = true;
+        try {
+          const resp = await fetch(`${sb.url}/functions/v1/create-order`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: sb.anonKey,
+            },
+            body: JSON.stringify(payload),
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'Order failed');
+          sessionStorage.setItem('ja_last_order', JSON.stringify(data));
+          JAStore.clearCart();
+          window.location.href = `orders.html?order=${encodeURIComponent(data.order.order_number)}`;
+        } catch (err) {
+          statusEl.innerHTML = `<div class="ecom-notice ecom-notice--err">${JAStore.esc(err.message)}</div>`;
+          btn.disabled = false;
+        }
+      });
+
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

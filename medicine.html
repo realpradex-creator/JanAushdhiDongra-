@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>उत्पाद विवरण (Medicine Details) — जनऔषधि केंद्र डोंगरा अहीर</title>
+  <meta name="description" content="Composition, pack size, MRP, selling price, prescription requirement and storage information — PMBJK23694 Dongra Ahir." />
+  <link rel="canonical" href="https://realpradex-creator.github.io/JanAushdhiDongra-/medicine.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="icon" type="image/svg+xml" href="assets/jan-aushadhi-logo.svg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark brand__mark--logo" aria-hidden="true">
+          <img src="assets/jan-aushadhi-logo.svg" alt="Jan Aushadhi Logo" class="brand__logo-img" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">जनऔषधि केंद्र डोंगरा अहीर</span>
+          <span class="brand__subtitle">PMBJK23694 • Product Details</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="cart.html" class="cart-link">🛒 कार्ट <span class="cart-link__badge" data-cart-count hidden>0</span></a>
+        <a href="index.html#products" class="btn btn--secondary btn--sm">← सभी दवाइयाँ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" id="medDetailWrap">Loading medicine details...</div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/supabase-config.js?v=4"></script>
+  <script src="js/store-core.js?v=4"></script>
+  <script>
+    (async () => {
+      JAStore.syncCartBadge();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const { productsById } = await JAStore.loadStoreData();
+      const p = productsById.get(id);
+      const wrap = document.getElementById('medDetailWrap');
+
+      if (!p) {
+        wrap.innerHTML = '<div class="ecom-card"><h1>उत्पाद नहीं मिला</h1><p><a href="index.html#products">← सभी दवाइयों पर वापस जाएँ</a></p></div>';
+        return;
+      }
+
+      document.title = `${p.name} — जनऔषधि केंद्र डोंगरा अहीर (PMBJK23694)`;
+      const restricted = JAStore.isRestrictedProduct(p);
+      const returnable = JAStore.isReturnableNonMedicine(p);
+      const mrp = Number(p.mrp) || 0;
+      const price = Number(p.price) || 0;
+
+      wrap.innerHTML = `
+        <div class="ecom-grid">
+          <div class="ecom-card" style="text-align:center;">
+            <img src="${JAStore.esc(p.image || 'assets/prod-tablets.svg')}" alt="${JAStore.esc(p.name)}" style="max-width:460px;width:100%;margin:0 auto;border-radius:14px;border:1px solid var(--border);" />
+          </div>
+          <div class="ecom-card">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="badge badge--code">${JAStore.esc(p.drugCode)}</span>
+              ${p.prescriptionRequired ? `<span class="badge badge--rx">Rx • ${JAStore.esc(p.schedule || 'H')}</span>` : `<span class="badge badge--otc">${JAStore.esc(p.schedule || 'OTC')}</span>`}
+              ${returnable ? '<span class="badge badge--info">3-Day Returnable (Non-Medicine, Unopened)</span>' : '<span class="badge badge--stock-out">Medicine — Strict Return Rules</span>'}
+            </div>
+            <h1 style="margin:0 0 6px;font-size:1.45rem;font-weight:800;">${JAStore.esc(p.nameHi || p.name)}</h1>
+            <p style="margin:0 0 14px;color:var(--ink-muted);font-weight:600;">${JAStore.esc(p.name)}</p>
+            <div style="padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:16px;">
+              <div style="font-size:1.45rem;font-weight:800;color:var(--primary);">${JAStore.fmtRs(price)}</div>
+              ${mrp > price ? `<div style="font-size:0.84rem;color:var(--ink-muted);">Market Reference MRP: <span style="text-decoration:line-through;color:#B91C1C;">${JAStore.fmtRs(mrp)}</span> ${p.compareBrand ? `(${JAStore.esc(p.compareBrand)})` : ''}</div>` : ''}
+              <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;">
+                ⚠️ कीमत व उपलब्धता स्टोर द्वारा पुष्टि के अधीन। एक ही सॉल्ट होने मात्र से दवा बदलाव न करें — चिकित्सक/फार्मासिस्ट से जाँच आवश्यक है।
+              </div>
+            </div>
+            <table class="compliance-table" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;">
+              <tbody>
+                <tr><th>Composition</th><td>${JAStore.esc(p.composition || '—')}</td></tr>
+                <tr><th>Category</th><td>${JAStore.esc(p.category || '—')}</td></tr>
+                <tr><th>Pack Size</th><td>${JAStore.esc(p.packSize || '—')}</td></tr>
+                <tr><th>Manufacturer / Source</th><td>${JAStore.esc(p.manufacturer || '—')}</td></tr>
+                <tr><th>Storage</th><td>${JAStore.esc(p.storage || '—')}</td></tr>
+                <tr><th>Prescription</th><td>${p.prescriptionRequired ? 'Required (Valid RMP Prescription)' : 'Not required (General / OTC)'}</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:0.88rem;color:var(--ink-muted);">${JAStore.esc(p.description || '')}</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+              ${restricted ? '<span class="badge badge--rx">Online ordering restricted</span>' : `<button type="button" class="btn btn--cart-add" id="addBtn">🛒 कार्ट में जोड़ें</button>`}
+              <a class="btn btn--whatsapp" href="https://wa.me/917703935931?text=${encodeURIComponent(`Hello! Is ${p.name} (${p.drugCode}) available?`)}" target="_blank" rel="noopener">WhatsApp पर पूछें</a>
+            </div>
+            <p style="margin:16px 0 0;font-size:0.78rem;color:var(--ink-muted);">यह जानकारी चिकित्सकीय सलाह का विकल्प नहीं है। <a href="medical-disclaimer.html">मेडिकल डिस्क्लेमर पढ़ें</a>।</p>
+          </div>
+        </div>
+      `;
+
+      const addBtn = document.getElementById('addBtn');
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          JAStore.addToCart(p.id, 1);
+          const toast = document.getElementById('toast');
+          toast.textContent = '✅ कार्ट में जुड़ गया!';
+          toast.classList.add('is-visible');
+          setTimeout(() => toast.classList.remove('is-visible'), 2000);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

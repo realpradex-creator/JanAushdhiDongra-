@@ -124,6 +124,7 @@
         <button type="button" class="pill is-active" data-tab="products">1. प्रोडक्ट / दवाइयाँ जोड़ें</button>
         <button type="button" class="pill" data-tab="config">2. DI लाइसेंस, संपर्क और Gmail</button>
         <button type="button" class="pill" data-tab="import">3. CSV इम्पोर्ट / बैकअप</button>
+        <button type="button" class="pill" data-tab="ecommerce">4. Online Orders / UPI / Delivery</button>
       </div>
 
       <!-- TAB 1: PRODUCTS -->
@@ -334,9 +335,43 @@
           <button type="button" class="btn btn--secondary" id="dlConfigBtn">⬇ config.json बैकअप</button>
         </div>
       </section>
+
+      <!-- TAB 4: SUPABASE E-COMMERCE OPERATIONS (Strictly behind owner lock) -->
+      <section id="tab-ecommerce" class="admin-panel" hidden>
+        <h2 style="margin:0 0 10px;font-size:1.15rem;font-weight:800;">ऑनलाइन ई-कॉमर्स, UPI सत्यापन, डिलीवरी व ऑडिट लॉग</h2>
+        <div class="ecom-notice">
+          <strong>⚠️ सुरक्षा नियम (Production Gate):</strong> लाइव ऑनलाइन ऑर्डरिंग, पर्चा समीक्षा (signed 120s URL), बैंक रसीद से UPI सत्यापन, रिफंड, CSV रिपोर्ट और अपरिवर्तनीय <code>audit_logs</code> के लिए पहले <code>docs/ECOMMERCE_SETUP.md</code> के अनुसार अपना <strong>Supabase प्रोजेक्ट + MFA (AAL2)</strong> कनेक्ट करें।
+        </div>
+        <div class="form-grid">
+          <div class="ecom-card" style="padding:16px;">
+            <h3 style="margin:0 0 6px;font-size:0.95rem;">स्टोर नियम (Server-Enforced)</h3>
+            <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--ink-muted);">
+              <li>न्यूनतम सबटोटल: <strong>₹500</strong> (डिलीवरी शुल्क से पहले)</li>
+              <li>डिलीवरी सीमा: <strong>5 km</strong> (Haversine server check)</li>
+              <li>भुगतान: <strong>Prepaid Only — No COD</strong></li>
+              <li>स्क्रीनशॉट को कभी भी भुगतान प्रमाण न मानें</li>
+              <li>ऑर्डर फ्लो: 11-स्टेट वैलिडेटेड स्टेट मशीन</li>
+            </ul>
+          </div>
+          <div class="ecom-card" style="padding:16px;">
+            <h3 style="margin:0 0 6px;font-size:0.95rem;">कॉन्फ़िगरेशन फ़ाइलें</h3>
+            <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--ink-muted);">
+              <li><code>supabase/migrations/001_initial_schema.sql</code></li>
+              <li><code>supabase/migrations/002_storage_policies.sql</code> (Private Rx)</li>
+              <li><code>supabase/migrations/003_seed_from_existing.sql</code> (76 products)</li>
+              <li><code>supabase/functions/create-order/index.ts</code></li>
+              <li><code>supabase/functions/admin-action/index.ts</code> (MFA + Audit)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:16px;">
+          <a href="docs/ECOMMERCE_SETUP.md" target="_blank" class="btn btn--secondary btn--sm">📘 Setup Guide पढ़ें</a>
+          <a href="orders.html" target="_blank" class="btn btn--secondary btn--sm">ऑर्डर ट्रैकिंग पेज देखें</a>
+        </div>
+      </section>
     </div>
   </main>
 
-  <script src="js/admin.js"></script>
+  <script src="js/admin.js?v=4"></script>
 </body>
 </html>

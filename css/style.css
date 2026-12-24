@@ -1730,4 +1730,320 @@ button, input, select, textarea {
   }
 }
 
+/* ==========================================================================
+   v3 E-Commerce Storefront: Cart Badge, Cart/Checkout, Order Tracking, Policies
+   ========================================================================== */
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid #B7DDD3;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cart-link:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.cart-link__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ecom-notice {
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #78350F;
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+.ecom-notice--ok {
+  background: #ECFDF5;
+  border-color: #6EE7B7;
+  color: #065F46;
+}
+
+.ecom-notice--err {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+.ecom-notice--info {
+  background: #EFF6FF;
+  border-color: #93C5FD;
+  color: #1E3A8A;
+}
+
+.ecom-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ecom-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-item img {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.qty-control button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.qty-control button:hover {
+  background: var(--primary-soft);
+}
+
+.qty-control span {
+  min-width: 30px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.min-order-bar {
+  background: var(--surface-subtle);
+  border-radius: var(--radius-full);
+  height: 10px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+
+.min-order-bar__fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  font-size: 0.92rem;
+}
+
+.summary-row--total {
+  border-top: 2px solid var(--border-strong);
+  margin-top: 8px;
+  padding-top: 12px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* Order status stepper */
+.status-timeline {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 18px 0;
+}
+
+.status-step {
+  text-align: center;
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+.status-step.is-done {
+  background: var(--accent-green-bg);
+  border-color: #86EFAC;
+  color: #166534;
+}
+
+.status-step.is-current {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+  color: #FFFFFF;
+}
+
+/* Legal / Policy Page Typography */
+.policy-shell {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.policy-shell h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.policy-shell h2 {
+  margin: 26px 0 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.policy-shell p,
+.policy-shell li {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  line-height: 1.68;
+}
+
+.policy-shell ul {
+  padding-left: 20px;
+}
+
+.footer-policy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 18px;
+}
+
+.footer-policy-grid h4 {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.footer-policy-grid a {
+  display: block;
+  color: #B4C8C2;
+  font-size: 0.82rem;
+  margin-bottom: 5px;
+}
+
+.footer-policy-grid a:hover {
+  color: #FFFFFF;
+}
+
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.consent-box input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.btn--cart-add {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn--cart-add:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 900px) {
+  .ecom-grid {
+    grid-template-columns: 1fr;
+  }
+  .status-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-policy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    grid-template-columns: 64px 1fr;
+  }
+  .cart-item__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .policy-shell {
+    padding: 20px;
+  }
+}
+
+
 
