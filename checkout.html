@@ -132,8 +132,8 @@
     </div>
   </main>
 
-  <script src="js/supabase-config.js?v=4"></script>
-  <script src="js/store-core.js?v=4"></script>
+  <script src="js/supabase-config.js?v=5"></script>
+  <script src="js/store-core.js?v=5"></script>
   <script>
     (async () => {
       const { config, productsById } = await JAStore.loadStoreData();
@@ -154,8 +154,8 @@
           payHead.textContent = `${ev.requiresPrescription ? '4' : '3'}. भुगतान तरीका (केवल Prepaid — No COD)`;
         }
 
-        if (ev.requiresPrescription && !sb.configured) {
-          document.getElementById('rxNotice').textContent = 'Supabase Private Storage अभी कॉन्फ़िगर नहीं है, इसलिए इस समय पर्चा अपलोड अवरुद्ध है (सुरक्षा कारणों से पर्चा पब्लिक GitHub में अपलोड नहीं किया जाता)।';
+        if (ev.requiresPrescription && (!sb.configured || !eco.onlineOrdersEnabled)) {
+          document.getElementById('rxNotice').textContent = 'Supabase बैकएंड माइग्रेशन/Auth सेटअप और ऑनलाइन ऑर्डरिंग अभी सक्रिय नहीं हैं, इसलिए इस समय पर्चा अपलोड अवरुद्ध है (सुरक्षा कारणों से पर्चा पब्लिक GitHub में अपलोड नहीं किया जाता)।';
         }
 
         const upiBox = document.getElementById('upiInfoBox');

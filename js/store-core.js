@@ -254,10 +254,13 @@
     const winCfg = (typeof window !== 'undefined' && window.JA_SUPABASE_CONFIG) || {};
     const eco = cfg?.ecommerce || {};
     const url = String(winCfg.url || eco.supabaseUrl || '').trim().replace(/\/$/, '');
-    const anonKey = String(winCfg.anonKey || eco.supabaseAnonKey || '').trim();
+    const anonKey = String(
+      winCfg.publishableKey || winCfg.anonKey || eco.supabasePublishableKey || eco.supabaseAnonKey || ''
+    ).trim();
     return {
       url,
       anonKey,
+      publishableKey: anonKey,
       configured: Boolean(url && anonKey && /^https:\/\//.test(url)),
     };
   }

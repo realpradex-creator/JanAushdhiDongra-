@@ -6,6 +6,9 @@
    - NEVER paste your SUPABASE_SERVICE_ROLE_KEY or any private secret here!
    ========================================================================== */
 window.JA_SUPABASE_CONFIG = {
-  url: '',
-  anonKey: '',
+  projectRef: 'etehsahyptcxjaumxgyw',
+  url: 'https://etehsahyptcxjaumxgyw.supabase.co',
+  publishableKey: 'sb_publishable_4_KiaUXIgQ-VeRfxL2itiQ_-Ctz9MVz',
+  anonKey: 'sb_publishable_4_KiaUXIgQ-VeRfxL2itiQ_-Ctz9MVz',
+  jwksUrl: 'https://etehsahyptcxjaumxgyw.supabase.co/auth/v1/.well-known/jwks.json',
 };
