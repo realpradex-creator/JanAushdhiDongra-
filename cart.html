@@ -158,7 +158,14 @@
         const blocked = ev.lines.length === 0 || !ev.meetsMinimum || ev.blockedItems.length > 0 || ev.hasOutOfStock;
         btn.style.pointerEvents = blocked ? 'none' : 'auto';
         btn.style.opacity = blocked ? '0.5' : '1';
+        btn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
+        btn.setAttribute('tabindex', blocked ? '-1' : '0');
+        btn.dataset.blocked = blocked ? '1' : '0';
       }
+
+      document.getElementById('proceedCheckoutBtn').addEventListener('click', (e) => {
+        if (e.currentTarget.dataset.blocked === '1') e.preventDefault();
+      });
 
       document.getElementById('clearCartBtn').addEventListener('click', () => {
         JAStore.clearCart();

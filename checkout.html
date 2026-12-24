@@ -100,7 +100,7 @@
 
           <!-- Step 4: Payment & Consent -->
           <div class="ecom-card">
-            <h2 style="margin:0 0 10px;font-size:1.05rem;font-weight:800;">4. भुगतान तरीका (केवल Prepaid — No COD)</h2>
+            <h2 id="paymentStepHeading" style="margin:0 0 10px;font-size:1.05rem;font-weight:800;">3. भुगतान तरीका (केवल Prepaid — No COD)</h2>
             <div class="ecom-notice ecom-notice--info" id="upiInfoBox" style="margin-bottom:14px;"></div>
             <p style="font-size:0.8rem;color:var(--ink-muted);margin:0 0 12px;">
               <strong>सुरक्षा नियम:</strong> स्क्रीनशॉट या ब्राउज़र मैसेज को भुगतान का प्रमाण नहीं माना जाता। स्टोर केवल वास्तविक बैंक/मर्चेंट खाते में राशि की पुष्टि के बाद ही ऑर्डर कन्फर्म करेगा। कभी भी UPI PIN या कार्ड नंबर दर्ज न करें।
@@ -149,6 +149,10 @@
         rxSec.hidden = !ev.requiresPrescription;
         chkRxWrap.hidden = !ev.requiresPrescription;
         document.getElementById('chkRx').required = ev.requiresPrescription;
+        const payHead = document.getElementById('paymentStepHeading');
+        if (payHead) {
+          payHead.textContent = `${ev.requiresPrescription ? '4' : '3'}. भुगतान तरीका (केवल Prepaid — No COD)`;
+        }
 
         if (ev.requiresPrescription && !sb.configured) {
           document.getElementById('rxNotice').textContent = 'Supabase Private Storage अभी कॉन्फ़िगर नहीं है, इसलिए इस समय पर्चा अपलोड अवरुद्ध है (सुरक्षा कारणों से पर्चा पब्लिक GitHub में अपलोड नहीं किया जाता)।';
